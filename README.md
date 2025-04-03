@@ -91,3 +91,199 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+## Code UML
+
+@startuml
+'### Patterns Principaux ###
+' 1. Composite (UI + Formes)
+interface IForme {
+  +draw(g: Graphics)
+  +accept(v: IVisitor)
+  +move(x:int, y:int)
+}
+
+class AForme implements IForme {
+  {abstract} +draw(g: Graphics)
+  +accept(v: IVisitor)
+  +x: int
+  +y: int
+  +couleur: Color
+}
+
+class Cercle extends AForme {
+  +rayon: int
+  +draw(g: Graphics)
+}
+
+class Carre extends AForme {
+  +largeur: int
+  +draw(g: Graphics)
+}
+
+class ImageForme extends AForme {
+  +image: BufferedImage
+  +draw(g: Graphics)
+}
+
+class CompositeGroupe implements IForme {
+  -formes: List<IForme>
+  +ajouter(f: IForme)
+  +supprimer(f: IForme)
+  +draw(g: Graphics)
+}
+
+' 2. Command (Undo/Redo)
+interface Commande {
+  +execute()
+  +undo()
+}
+
+class Historique {
+  -undoStack: Stack<Commande>
+  -redoStack: Stack<Commande>
+  +executer(cmd: Commande)
+  +undo()
+  +redo()
+}
+
+class CommandeAjouter implements Commande {
+  -forme: IForme
+  -editor: ImageEditor
+  +execute()
+  +undo()
+}
+
+class CommandeDeplacer implements Commande {
+  -forme: IForme
+  -dx: int
+  -dy: int
+  +execute()
+  +undo()
+}
+
+' 3. Memento (Save/Load)
+interface IMemento {
+  +restaurer()
+}
+
+class EditorMemento implements IMemento {
+  -etat: byte[] 'sérialisé'
+  +restaurer()
+}
+
+' 4. Visitor (Propriétés + Clic)
+interface IVisitor {
+  +visit(c: Cercle)
+  +visit(c: Carre)
+  +visit(g: CompositeGroupe)
+}
+
+class VisiteurClic implements IVisitor {
+  -x: int
+  -y: int
+  -formeTrouvee: IForme
+  +visit(c: Cercle)
+  +visit(c: Carre)
+}
+
+' 5. Decorator (Sélection)
+class FormeDecorator implements IForme {
+  -forme: IForme
+  +draw(g: Graphics)
+}
+
+class SelectionDecorator extends FormeDecorator {
+  +draw(g: Graphics) 'ajoute bordure rouge'
+}
+' ### Pattern Observer ###
+interface IObservable {
+  +addObserver(o: IObserver)
+  +notifyObservers()
+}
+
+interface IObserver {
+  +update()
+}
+
+class Canvas implements IObservable {
+  -observers: List<IObserver>
+  -formes: List<IForme>
+  +addObserver(o: IObserver)
+  +notifyObservers() 'Appelé quand formes changent'
+  +paint(g: Graphics) 'Dessine via AWT'
+}
+
+class ListenerRedessiner implements IObserver {
+  -canvas: Canvas
+  +update() 'Force canvas.repaint()'
+}
+
+' ### Pattern Command pour couleur ###
+class CommandeChangerCouleur implements Commande {
+  -forme: IForme
+  -ancienneCouleur: Color
+  -nouvelleCouleur: Color
+  +execute() 'Change couleur + notifie'
+  +undo() 'Rétablit couleur + notifie'
+}
+'### UI Structure ###
+class Fenetre {
+  -toolbar: Toolbar
+  -formbar: FormBar
+  -canvas: Canvas
+}
+
+class Toolbar {
+  -buttons: List<Button>
+  +addButton(b: Button)
+}
+
+class FormBar {
+  -formes: List<IForme>
+}
+
+class Canvas {
+  -formes: List<IForme>
+  +addForme(f: IForme)
+}
+
+'### Relations ###
+IForme <|-- AForme
+AForme <|-- Cercle
+AForme <|-- Carre
+AForme <|-- ImageForme
+IForme <|-- CompositeGroupe
+CompositeGroupe o-- IForme
+
+Commande <|-- CommandeAjouter
+Commande <|-- CommandeDeplacer
+Historique o-- Commande
+
+IMemento <|-- EditorMemento
+Fenetre o-- EditorMemento
+
+IVisitor <|-- VisiteurClic
+AForme o-- IVisitor
+
+IForme <|-- FormeDecorator
+FormeDecorator o-- IForme
+FormeDecorator <|-- SelectionDecorator
+
+IObservable <|-- Canvas
+IObserver <|-- ListenerRedessiner
+Canvas o-- ListenerRedessiner
+Commande <|-- CommandeChangerCouleur
+CommandeChangerCouleur ..> IForme : utilise
+
+Fenetre o-- Toolbar
+Fenetre o-- FormBar
+Fenetre o-- Canvas
+Canvas o-- IForme
+Toolbar o-- Button
+FormBar o-- IForme
+@enduml
+
+## Extension UML
+
+UMLet
