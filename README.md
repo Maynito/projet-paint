@@ -95,17 +95,21 @@ If you have run out of energy or time for your project, put a note at the top of
 ## Code UML
 
 @startuml
-'### Patterns Principaux ###
-' 1. Composite (UI + Formes)
-interface IForme {
+' ### Pattern Composite Unifié ###
+interface IComponent {
   +draw(g: Graphics)
   +accept(v: IVisitor)
-  +move(x:int, y:int)
+  +getState(): Object
+  +setState(state: Object)
+  +move(x: int, y: int)
 }
 
-class AForme implements IForme {
+' --- Formes Graphiques ---
+abstract class AForme implements IComponent {
   {abstract} +draw(g: Graphics)
   +accept(v: IVisitor)
+  +getState(): Object
+  +setState(state: Object)
   +x: int
   +y: int
   +couleur: Color
@@ -118,6 +122,7 @@ class Cercle extends AForme {
 
 class Carre extends AForme {
   +largeur: int
+  +hauteur: int
   +draw(g: Graphics)
 }
 
@@ -126,76 +131,90 @@ class ImageForme extends AForme {
   +draw(g: Graphics)
 }
 
-class CompositeGroupe implements IForme {
-  -formes: List<IForme>
-  +ajouter(f: IForme)
-  +supprimer(f: IForme)
+class GroupeFormes implements IComponent {
+  -elements: List<IComponent>
+  +ajouter(c: IComponent)
+  +supprimer(c: IComponent)
   +draw(g: Graphics)
 }
 
-' 2. Command (Undo/Redo)
+' --- UI Composite ---
+class Fenetre implements IComponent {
+  -composants: List<IComponent>
+  +ajouter(c: IComponent)
+  +retirer(c: IComponent)
+  +draw(g: Graphics)
+}
+
+class Toolbar implements IComponent {
+  -boutons: List<Bouton>
+  +draw(g: Graphics)
+}
+
+class Canvas implements IComponent, IObservable {
+  -contenu: List<AForme>
+  +draw(g: Graphics)
+}
+
+' ### Pattern Command ###
 interface Commande {
   +execute()
   +undo()
 }
 
 class Historique {
-  -undoStack: Stack<Commande>
-  -redoStack: Stack<Commande>
-  +executer(cmd: Commande)
-  +undo()
-  +redo()
+  -pileUndo: Stack<Commande>
+  -pileRedo: Stack<Commande>
+  +executer(c: Commande)
+  +annuler()
+  +retablir()
 }
 
-class CommandeAjouter implements Commande {
-  -forme: IForme
-  -editor: ImageEditor
+class CmdAjouter implements Commande {
+  -cible: IComponent
+  -parent: IComponent
   +execute()
   +undo()
 }
 
-class CommandeDeplacer implements Commande {
-  -forme: IForme
+class CmdDeplacer implements Commande {
+  -cible: IComponent
   -dx: int
   -dy: int
   +execute()
   +undo()
 }
 
-' 3. Memento (Save/Load)
-interface IMemento {
+' ### Pattern Memento ###
+class EditorMemento {
+  -etat: byte[]
+  +EditorMemento(editor: ImageEditor)
   +restaurer()
 }
 
-class EditorMemento implements IMemento {
-  -etat: byte[] 'sérialisé'
-  +restaurer()
+class ImageEditor {
+  -racine: Fenetre
+  -historique: Historique
+  +creerMemento(): EditorMemento
+  +restaurer(m: EditorMemento)
 }
 
-' 4. Visitor (Propriétés + Clic)
+' ### Pattern Visitor ###
 interface IVisitor {
   +visit(c: Cercle)
-  +visit(c: Carre)
-  +visit(g: CompositeGroupe)
+  +visit(r: Carre)
+  +visit(g: GroupeFormes)
+  +visit(f: Fenetre)
 }
 
-class VisiteurClic implements IVisitor {
+class VisiteurSelection implements IVisitor {
   -x: int
   -y: int
-  -formeTrouvee: IForme
+  -selection: IComponent
   +visit(c: Cercle)
-  +visit(c: Carre)
+  +visit(r: Carre)
 }
 
-' 5. Decorator (Sélection)
-class FormeDecorator implements IForme {
-  -forme: IForme
-  +draw(g: Graphics)
-}
-
-class SelectionDecorator extends FormeDecorator {
-  +draw(g: Graphics) 'ajoute bordure rouge'
-}
 ' ### Pattern Observer ###
 interface IObservable {
   +addObserver(o: IObserver)
@@ -206,82 +225,45 @@ interface IObserver {
   +update()
 }
 
-class Canvas implements IObservable {
-  -observers: List<IObserver>
-  -formes: List<IForme>
-  +addObserver(o: IObserver)
-  +notifyObservers() 'Appelé quand formes changent'
-  +paint(g: Graphics) 'Dessine via AWT'
-}
-
-class ListenerRedessiner implements IObserver {
+class ListenerRedessin implements IObserver {
   -canvas: Canvas
-  +update() 'Force canvas.repaint()'
+  +update()
 }
 
-' ### Pattern Command pour couleur ###
-class CommandeChangerCouleur implements Commande {
-  -forme: IForme
-  -ancienneCouleur: Color
-  -nouvelleCouleur: Color
-  +execute() 'Change couleur + notifie'
-  +undo() 'Rétablit couleur + notifie'
-}
-'### UI Structure ###
-class Fenetre {
-  -toolbar: Toolbar
-  -formbar: FormBar
-  -canvas: Canvas
+' ### Pattern Decorator ###
+class SelectionDecorator implements IComponent {
+  -composant: IComponent
+  +draw(g: Graphics)
 }
 
-class Toolbar {
-  -buttons: List<Button>
-  +addButton(b: Button)
-}
+' ### Relations ###
+IComponent <|-- AForme
+IComponent <|-- GroupeFormes
+IComponent <|-- Fenetre
+IComponent <|-- Toolbar
+IComponent <|-- Canvas
+IComponent <|-- SelectionDecorator
 
-class FormBar {
-  -formes: List<IForme>
-}
+Fenetre o-- IComponent
+GroupeFormes o-- IComponent
+Canvas o-- AForme
+SelectionDecorator o-- IComponent
 
-class Canvas {
-  -formes: List<IForme>
-  +addForme(f: IForme)
-}
-
-'### Relations ###
-IForme <|-- AForme
-AForme <|-- Cercle
-AForme <|-- Carre
-AForme <|-- ImageForme
-IForme <|-- CompositeGroupe
-CompositeGroupe o-- IForme
-
-Commande <|-- CommandeAjouter
-Commande <|-- CommandeDeplacer
+Commande <|-- CmdAjouter
+Commande <|-- CmdDeplacer
 Historique o-- Commande
+ImageEditor o-- Historique
 
-IMemento <|-- EditorMemento
-Fenetre o-- EditorMemento
-
-IVisitor <|-- VisiteurClic
-AForme o-- IVisitor
-
-IForme <|-- FormeDecorator
-FormeDecorator o-- IForme
-FormeDecorator <|-- SelectionDecorator
+IVisitor <|-- VisiteurSelection
+IComponent o-- IVisitor
 
 IObservable <|-- Canvas
-IObserver <|-- ListenerRedessiner
-Canvas o-- ListenerRedessiner
-Commande <|-- CommandeChangerCouleur
-CommandeChangerCouleur ..> IForme : utilise
+IObserver <|-- ListenerRedessin
+Canvas o-- ListenerRedessin
 
-Fenetre o-- Toolbar
-Fenetre o-- FormBar
-Fenetre o-- Canvas
-Canvas o-- IForme
-Toolbar o-- Button
-FormBar o-- IForme
+ImageEditor --> EditorMemento : crée
+ImageEditor --> Fenetre : contient
+EditorMemento o-- IComponent : sérialise
 @enduml
 
 ## Extension UML
