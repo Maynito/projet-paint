@@ -1,45 +1,119 @@
-<diagram program="umletino" version="15.1"><zoom_level>9</zoom_level><element><id>UMLClass</id><coordinates><x>477</x><y>0</y><w>189</w><h>63</h></coordinates><panel_attributes>Composite
+<diagram program="umletino" version="15.1"><zoom_level>6</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>738</x><y>697</y><w>126</w><h>84</h></coordinates><panel_attributes>AForme
+--
+- x : int 
+- y : int 
+- couleur : Color
+--
+-- move(x,y)
+-- draw()
+-- accept(Visitor v)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>552</x><y>781</y><w>126</w><h>60</h></coordinates><panel_attributes>Cercle
+--
+- rayon : int 
+--
+-- Cercle(x,y,rayon)
+-- draw()
+-- accept(Visitor v)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>714</x><y>835</y><w>126</w><h>66</h></coordinates><panel_attributes>Carré 
+--
+- largeur : int
+- hauteur : int
+--
+-- Carre(x,y,hauteur,largeur)
+-- draw()
+-- accept(Visitor v)</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>612</x><y>751</y><w>138</w><h>42</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>210;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>774</x><y>775</y><w>48</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>60;10;10;100</additional_attributes></element><element><id>UMLClass</id><coordinates><x>756</x><y>595</y><w>126</w><h>42</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
+IForme
+--
+-- move(x,y)
+-- draw()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>798</x><y>631</y><w>36</w><h>78</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>40;10;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>829</y><w>174</w><h>60</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
+IVisitor
+--
+-- visiter(Cercle c)
+-- visiter(Carre c)
+-- visiter CompositeGroupe(CompositeGroupe g)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>948</x><y>925</y><w>174</w><h>48</h></coordinates><panel_attributes>VisitorOnClick
+--
+-- visiter(Cercle c)
+-- visiter(Carre c)
+-- visiter CompositeGroupe(CompositeGroupe g)</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>990</x><y>883</y><w>30</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;30;70</additional_attributes></element><element><id>Relation</id><coordinates><x>858</x><y>775</y><w>120</w><h>66</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>180;90;10;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>540</x><y>649</y><w>126</w><h>66</h></coordinates><panel_attributes>CompositeGroupe
+--
+- formes : List&lt;Forme&gt;
+-- 
+-- ajouter(IForm i)
+-- supprimer(IForm i)
+-- draw()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>660</x><y>625</y><w>108</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>160;10;10;100</additional_attributes></element><element><id>UMLClass</id><coordinates><x>972</x><y>667</y><w>126</w><h>42</h></coordinates><panel_attributes>FormeDecorator
+--
+- forme : IForm
+--
+-- draw()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1020</x><y>751</y><w>126</w><h>30</h></coordinates><panel_attributes>SelectionDecorator
+--
+-- draw()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>876</x><y>613</y><w>156</w><h>66</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;240;90</additional_attributes></element><element><id>Relation</id><coordinates><x>1026</x><y>703</y><w>60</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;80;80</additional_attributes></element><element><id>UMLClass</id><coordinates><x>474</x><y>433</y><w>126</w><h>78</h></coordinates><panel_attributes>Canvas
+--
+- observes : List&lt;IObserver&gt;
+- formes : List&lt;IForm
+--
+-- addObserver(IObserver o)
+-- notifyObservers()
+-- paint()
+-- addForme(IForme f)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>288</x><y>469</y><w>126</w><h>42</h></coordinates><panel_attributes>ListenerDessin
+--
+- canvas : Canvas
+--
+-- update()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>282</x><y>325</y><w>126</w><h>42</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
+IObserver
+--
+-- update()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>336</x><y>361</y><w>30</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;30;180</additional_attributes></element><element><id>Relation</id><coordinates><x>408</x><y>451</y><w>78</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>110;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>594</x><y>469</y><w>174</w><h>162</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;270;250</additional_attributes></element><element><id>UMLClass</id><coordinates><x>762</x><y>289</y><w>126</w><h>42</h></coordinates><panel_attributes>Fenetre 
+--
+- toolbar : Toolbar
+- canvas : Canvas
+- formbar : FormBar</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>696</x><y>391</y><w>126</w><h>42</h></coordinates><panel_attributes>Toolbar
+--
+- buttons : List&lt;Buttons&gt;
+--
+addButton(Button b)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>828</x><y>451</y><w>126</w><h>30</h></coordinates><panel_attributes>FormBar
+--
+- formes : List&lt;Formes&gt;</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>696</x><y>499</y><w>126</w><h>24</h></coordinates><panel_attributes>Button
+--
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>750</x><y>427</y><w>18</w><h>84</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;120</additional_attributes></element><element><id>Relation</id><coordinates><x>528</x><y>325</y><w>246</w><h>120</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>390;10;10;180</additional_attributes></element><element><id>Relation</id><coordinates><x>756</x><y>325</y><w>78</w><h>78</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>110;10;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>864</x><y>325</y><w>36</w><h>138</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>40;10;10;210</additional_attributes></element><element><id>Relation</id><coordinates><x>876</x><y>475</y><w>30</w><h>132</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;200;30;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1050</x><y>211</y><w>126</w><h>42</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
+IMemento
+--
+-- restaurer()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1044</x><y>337</y><w>126</w><h>42</h></coordinates><panel_attributes>EditorMemento
+--
+- etat : tbd
+--
+-- restaurer()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1098</x><y>247</y><w>18</w><h>102</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;150</additional_attributes></element><element><id>Relation</id><coordinates><x>882</x><y>307</y><w>174</w><h>66</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;270;90</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1446</x><y>361</y><w>126</w><h>42</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
+ICommande
 --
 id: Long="36548"
-[waiting for message]</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1044</x><y>216</y><w>189</w><h>63</h></coordinates><panel_attributes>Visitor
+[waiting for message]</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1446</x><y>217</y><w>126</w><h>66</h></coordinates><panel_attributes>Historique 
 --
-+ visitRectangle()
-+ visitCircle()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>783</x><y>54</y><w>189</w><h>63</h></coordinates><panel_attributes>Component
+- undoStack : Stack&lt;Command&gt;
+- redoStack : Stack&lt;Command&gt;
 --
-id: Long="36548"
-[waiting for message]</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLActor</id><coordinates><x>459</x><y>234</y><w>54</w><h>99</h></coordinates><panel_attributes>Actor</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>639</x><y>351</y><w>189</w><h>144</h></coordinates><panel_attributes>Shape
-Package::
-{Prototype}
+-- execute(Command c)
+-- undo()
+-- redo()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1506</x><y>277</y><w>18</w><h>96</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;140</additional_attributes></element><element><id>UMLClass</id><coordinates><x>1542</x><y>577</y><w>126</w><h>72</h></coordinates><panel_attributes>CommandChangerCouleur
 --
-- x,y : int
-- color : String
+- forme : IForm
+- oldColor : Color
+- newColor : Color 
 --
-+ Shape(source)
-+ clone()
-+ void draw()
-+ void accept()
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>378</x><y>585</y><w>189</w><h>171</h></coordinates><panel_attributes>Rectangle
-Package::FatClass
-{Some Properties}
+-- execute()
+-- undo()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1254</x><y>451</y><w>126</w><h>60</h></coordinates><panel_attributes>CommandDeplacer
 --
-- width : int
-- height : int
+- forme : IForme
+- editor : ImageEditor
 --
-+ void draw()
-+ void accept()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>639</x><y>585</y><w>189</w><h>171</h></coordinates><panel_attributes>Circle
-Package::FatClass
-{Some Properties}
+-- execute()
+-- undo()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1398</x><y>493</y><w>126</w><h>66</h></coordinates><panel_attributes>CommandAjouter
 --
-- radius : int
-
+- forme : IForm
+- dx : int 
+- dy : int
 --
-+ void draw()
-+ void accept()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>891</x><y>585</y><w>189</w><h>171</h></coordinates><panel_attributes>Triangle
-Package::FatClass
-{Some Properties}
---
-- trouver taille : int
-
---
-+ void draw()
-+ void accept()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>459</x><y>486</y><w>288</w><h>117</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>300;10;300;110;300;50;10;110</additional_attributes></element><element><id>Relation</id><coordinates><x>720</x><y>522</y><w>279</w><h>81</h></coordinates><panel_attributes></panel_attributes><additional_attributes>10;10;290;70</additional_attributes></element></diagram>
+-- execute()
+-- undo()</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>1308</x><y>397</y><w>150</w><h>66</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>230;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>1566</x><y>397</y><w>42</w><h>192</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;50;300</additional_attributes></element><element><id>Relation</id><coordinates><x>1458</x><y>397</y><w>66</w><h>108</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>90;10;10;160</additional_attributes></element><element><id>Relation</id><coordinates><x>876</x><y>505</y><w>438</w><h>114</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;170;710;10</additional_attributes></element><element><id>Relation</id><coordinates><x>876</x><y>523</y><w>534</w><h>96</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;140;870;10</additional_attributes></element><element><id>Relation</id><coordinates><x>876</x><y>601</y><w>678</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;1110;20</additional_attributes></element><element><id>UMLNote</id><coordinates><x>924</x><y>811</y><w>210</w><h>174</h></coordinates><panel_attributes>Visitor
+bg=blue</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>960</x><y>649</y><w>198</w><h>138</h></coordinates><panel_attributes>Decorator
+bg=red</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>528</x><y>577</y><w>372</w><h>336</h></coordinates><panel_attributes>Composite
+bg=green</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>252</x><y>307</y><w>204</w><h>228</h></coordinates><panel_attributes>Observer
+bg=yellow</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>1008</x><y>187</y><w>216</w><h>222</h></coordinates><panel_attributes>Memento
+bg=pink</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>1242</x><y>193</y><w>462</w><h>480</h></coordinates><panel_attributes>Command
+bg=black</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLNote</id><coordinates><x>642</x><y>265</y><w>336</w><h>276</h></coordinates><panel_attributes>Factory Method
+bg=white</panel_attributes><additional_attributes></additional_attributes></element></diagram>
