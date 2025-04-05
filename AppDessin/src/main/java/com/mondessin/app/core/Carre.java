@@ -11,5 +11,25 @@ public class Carre extends AForme {
         this.longueur = longueur;
         this.largeur = largeur;
     }
-    
+
+    public int getLongueur() {
+        return longueur;
+    }
+
+    public int getLargeur() {
+        return largeur;
+    }
+
+    public int getX() {
+        return behavior.getX();
+    }
+
+    public int getY() {
+        return behavior.getY();
+    }
+
+    public String getColor() {
+        return behavior.getColor();
+    }
+
 }
