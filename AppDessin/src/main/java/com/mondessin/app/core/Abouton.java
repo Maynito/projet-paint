@@ -12,10 +12,14 @@ public abstract class Abouton extends AForme {
 
     protected String imagePath;
     protected ImageIcon imageIcon;
+    private int longueur;
+    private int largeur;
 
-    public Abouton(String imagePath, IBehaviorForme behavior) {
+    public Abouton(int longueur, int largeur, String imagePath, IBehaviorForme behavior) {
         super(behavior);
         this.imagePath = imagePath;
+        this.longueur = longueur;
+        this.largeur = largeur;
 
         File file = new File("src/main/resources/images/" + imagePath);
 
@@ -39,5 +43,22 @@ public abstract class Abouton extends AForme {
     public ImageIcon getImageIcon() {
         return imageIcon;
     }
+
+    public int getX() {
+        return behavior.getX();
+    }
+
+    public int getY() {
+        return behavior.getY();
+    }
+
+    public int getLongueur() {
+        return longueur;
+    }
+
+    public int getLargeur() {
+        return largeur;
+    }
+
 
 }

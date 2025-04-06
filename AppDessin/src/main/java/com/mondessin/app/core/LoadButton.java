@@ -1,38 +1,17 @@
 package com.mondessin.app.core;
 
 import com.mondessin.app.behavior.IBehaviorForme;
-import com.mondessin.app.visitor.IDrawForme;
+import com.mondessin.app.visitor.IVisitor;
 
 public class LoadButton extends Abouton {
-    private int longueur;
-    private int largeur;
 
     public LoadButton(int longueur, int largeur, IBehaviorForme behavior) {
-        super("load.png", behavior);
-        this.longueur = longueur;
-        this.largeur = largeur;
+        super(longueur, largeur, "load,png", behavior);
     }
 
     @Override
-    public void accept(IDrawForme visitor) {
+    public void accept(IVisitor visitor) {
         visitor.visiter(this);
     }
-
-    public int getX() {
-        return behavior.getX();
-    }
-
-    public int getY() {
-        return behavior.getY();
-    }
-
-    public int getLongueur() {
-        return longueur;
-    }
-
-    public int getLargeur() {
-        return largeur;
-    }
-
 
 }

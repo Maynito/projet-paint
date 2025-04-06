@@ -1,0 +1,98 @@
+package com.mondessin.app.visitor;
+
+
+import java.util.List;
+
+import com.mondessin.app.behavior.IBehaviorForme;
+import com.mondessin.app.core.*;
+
+public class ClickVisitor implements IVisitor {
+
+    private int mouseX;
+    private int mouseY;
+
+    private AForme clickedForme;
+
+    public ClickVisitor(int mouseX, int mouseY) {
+        this.mouseX = mouseX;
+        this.mouseY = mouseY;
+    }
+
+    private boolean isInside(int x, int y, int width, int height) {
+        return (mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height);
+    }
+
+    private boolean isInsideCircle(int centerX, int centerY, int radius) {
+        int dx = mouseX - (centerX + radius / 2);
+        int dy = mouseY - (centerY + radius / 2);
+        return dx * dx + dy * dy <= (radius / 2) * (radius / 2);
+    }
+
+    public void gererClick(List<AForme> formes) {
+        clickedForme = null;
+
+        for (int i = formes.size() - 1; i >= 0; i--) {  // <- Parcours inversé
+            AForme forme = formes.get(i);
+            forme.accept(this);
+            if (clickedForme != null) {
+                break;
+            }
+        }
+
+        if (clickedForme != null) {
+            System.out.println("Tu as cliqué sur : " + clickedForme.getClass().getSimpleName());
+        }
+    }
+
+
+    @Override
+    public void visiter(Cercle c) {
+        if (isInsideCircle(c.getX(), c.getY(), c.getRayon())) {
+            clickedForme = c;
+        }
+    }
+
+    @Override
+    public void visiter(Carre c) {
+        if (isInside(c.getX(), c.getY(), c.getLongueur(), c.getLargeur())) {
+            clickedForme = c;
+        }
+    }
+
+    @Override
+    public void visiter(LoadButton l) {
+        if (isInside(l.getX(), l.getY(), l.getLongueur(), l.getLargeur())) {
+            clickedForme = l;
+        }
+    }
+
+    @Override
+    public void visiter(SaveButton s) {
+        if (isInside(s.getX(), s.getY(), s.getLongueur(), s.getLargeur())) {
+            clickedForme = s;
+        }
+    }
+
+    @Override 
+    public void visiter(TrashButton t) {
+        if (isInside(t.getX(), t.getY(), t.getLongueur(), t.getLargeur())) {
+            clickedForme = t;
+        }
+    }
+
+    @Override
+    public void visiter(UndoButton u) {
+        if (isInside(u.getX(), u.getY(), u.getLongueur(), u.getLargeur())) {
+            clickedForme = u;
+        }
+    }
+
+    @Override
+    public void visiter(RedoButton r) {
+        if (isInside(r.getX(), r.getY(), r.getLongueur(), r.getLargeur())) {
+            clickedForme = r;
+        }
+    }
+
+
+}

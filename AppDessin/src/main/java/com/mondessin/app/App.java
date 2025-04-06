@@ -8,6 +8,8 @@ import com.mondessin.app.visitor.*;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class App extends JFrame
 {
@@ -37,14 +39,27 @@ public class App extends JFrame
             }
         };
 
+        canvas.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY());
+                clickVisitor.gererClick(gestionnaire.getFormes());
+            }
+        });
+
         add(canvas);
         setVisible(true);
 
-        gestionnaire.ajouterForme(new Carre(800, 32, new ABehaviorForme(10, 10, "#FFFFFF") {})); // Toolbar
-        gestionnaire.ajouterForme(new Carre(32, 568, new ABehaviorForme(10, 42, "#FFFFFF") {})); // FormesBar
-        gestionnaire.ajouterForme(new Carre(768, 568, new ABehaviorForme(42, 42, "#FFFFFF") {})); // DrawArea
-        gestionnaire.ajouterForme(new Carre(24, 24, new ABehaviorForme(14, 46, "#0000FF") {}));
-        gestionnaire.ajouterForme(new Cercle(24, new ABehaviorForme(14, 74, "#0000FF") {}));
+        // interfaces
+        gestionnaire.ajouterForme(new Carre(800, 32, new ABehaviorForme(10, 10, "#FFFFFF") {})); 
+        gestionnaire.ajouterForme(new Carre(32, 568, new ABehaviorForme(10, 42, "#FFFFFF") {})); 
+        gestionnaire.ajouterForme(new Carre(768, 568, new ABehaviorForme(42, 42, "#FFFFFF") {})); 
+
+        // basic shapes
+        gestionnaire.ajouterForme(new Carre(20, 20, new ABehaviorForme(14, 46, "#0000FF") {}));
+        gestionnaire.ajouterForme(new Cercle(20, new ABehaviorForme(14, 74, "#0000FF") {}));
+
+        // buttons
         gestionnaire.ajouterForme(new SaveButton(24,24,new ABehaviorForme(14, 14, "#000000") {}));
         gestionnaire.ajouterForme(new LoadButton(24,24,new ABehaviorForme(42, 14, "#000000") {}));
         gestionnaire.ajouterForme(new UndoButton(24,24,new ABehaviorForme(70, 14, "#000000") {}));

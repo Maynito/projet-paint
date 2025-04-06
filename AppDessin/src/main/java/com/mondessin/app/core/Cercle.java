@@ -1,7 +1,7 @@
 package com.mondessin.app.core;
 
 import com.mondessin.app.behavior.IBehaviorForme;
-import com.mondessin.app.visitor.IDrawForme;
+import com.mondessin.app.visitor.IVisitor;
 
 public class Cercle extends AForme {
 
@@ -29,7 +29,7 @@ public class Cercle extends AForme {
     }
 
     @Override
-    public void accept(IDrawForme visitor) {
+    public void accept(IVisitor visitor) {
         visitor.visiter(this);
     }
 
