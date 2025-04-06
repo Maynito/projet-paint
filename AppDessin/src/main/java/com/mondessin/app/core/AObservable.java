@@ -12,9 +12,13 @@ public abstract class AObservable extends AClonable {
         observers.add(obs);
     }
     
-    public void notifyObservers() {
+    public void notifyObservers(AForme forme) {
         for (IObserver obs : observers) {
-            obs.update();
+            obs.update(forme);
         }
+    }
+
+    public void removeObserver(IObserver obs) {
+        observers.remove(obs);
     }
 }

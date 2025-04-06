@@ -1,6 +1,7 @@
 package com.mondessin.app.core;
 
 import com.mondessin.app.behavior.IBehaviorForme;
+import com.mondessin.app.visitor.IDrawForme;
 
 public class Carre extends AForme {
 
@@ -30,6 +31,11 @@ public class Carre extends AForme {
 
     public String getColor() {
         return behavior.getColor();
+    }
+
+    @Override
+    public void accept(IDrawForme visitor) {
+        visitor.visiter(this);
     }
 
 }
