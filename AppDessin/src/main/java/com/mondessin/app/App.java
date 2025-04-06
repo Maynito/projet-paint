@@ -40,9 +40,16 @@ public class App extends JFrame
         add(canvas);
         setVisible(true);
 
-        gestionnaire.ajouterForme(new Carre(800, 32, new ABehaviorForme(10, 10, "#000000") {})); // Toolbar
-        gestionnaire.ajouterForme(new Carre(32, 568, new ABehaviorForme(10, 42, "#000000") {})); // FormesBar
-        gestionnaire.ajouterForme(new Carre(768, 568, new ABehaviorForme(42, 42, "#000000") {})); // DrawArea
+        gestionnaire.ajouterForme(new Carre(800, 32, new ABehaviorForme(10, 10, "#FFFFFF") {})); // Toolbar
+        gestionnaire.ajouterForme(new Carre(32, 568, new ABehaviorForme(10, 42, "#FFFFFF") {})); // FormesBar
+        gestionnaire.ajouterForme(new Carre(768, 568, new ABehaviorForme(42, 42, "#FFFFFF") {})); // DrawArea
+        gestionnaire.ajouterForme(new Carre(24, 24, new ABehaviorForme(14, 46, "#0000FF") {}));
+        gestionnaire.ajouterForme(new Cercle(24, new ABehaviorForme(14, 74, "#0000FF") {}));
+        gestionnaire.ajouterForme(new SaveButton(24,24,new ABehaviorForme(14, 14, "#000000") {}));
+        gestionnaire.ajouterForme(new LoadButton(24,24,new ABehaviorForme(42, 14, "#000000") {}));
+        gestionnaire.ajouterForme(new UndoButton(24,24,new ABehaviorForme(70, 14, "#000000") {}));
+        gestionnaire.ajouterForme(new RedoButton(24,24,new ABehaviorForme(98, 14, "#000000") {}));
+        gestionnaire.ajouterForme(new TrashButton(24,24,new ABehaviorForme(14, 572, "#000000") {}));
 
         canvas.repaint(); 
 

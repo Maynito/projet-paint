@@ -33,7 +33,12 @@
             <configuration>
                 <mainClass>com.mondessin.app.App</mainClass>
             </configuration>
-        </plugin>
-    </plugins>
+          </plugin>
+      </plugins>
+      <resources>
+        <resource>
+            <directory>src/main/resources</directory>
+        </resource>
+    </resources>
   </build>
 </project>
