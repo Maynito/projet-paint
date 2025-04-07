@@ -20,6 +20,14 @@ public class App extends JFrame
     private AForme formeSelectionnee = null;
     private int offsetX, offsetY;
 
+    boolean isInFormesBar(int x, int y) {
+        return (x >= 10 && x <= 42 && y >= 10 && y <= 600);
+    }
+
+    boolean isInCanvas(int x, int y) {
+        return (x >= 42 && x <= 810 && y >= 42 && y <= 610);
+    }
+
     public App() {
         setTitle("Mon dessin");
         setSize(900, 700);
@@ -51,8 +59,7 @@ public class App extends JFrame
                 // Si on clique sur une forme dans la FormesBar
                 for (int i = gestionnaire.getFormes().size() - 1; i >= 0; i--) {
                     AForme f = gestionnaire.getFormes().get(i);
-                    IBehaviorForme behavior = f.getBehavior();
-                    if (f.estDansZone(x, y) && behavior.isClonable()) {
+                    if (f.estDansZone(x, y)) {
                         formeSelectionnee = f;
                         offsetX = x - f.getX();
                         offsetY = y - f.getY();
@@ -63,15 +70,31 @@ public class App extends JFrame
         
             @Override
             public void mouseReleased(MouseEvent e) {
-                if (formeSelectionnee != null) {
+                if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                     try {
-                        // Clone la forme sélectionnée
-                        AForme clone = (AForme) formeSelectionnee.clone();
-                        clone.setX(e.getX() - offsetX);
-                        clone.setY(e.getY() - offsetY);
-                        gestionnaire.ajouterForme(clone);  // Ajoute la forme clonée
+                        int newX = e.getX() - offsetX;
+                        int newY = e.getY() - offsetY;
+
+                        boolean fromFormesBar = isInFormesBar(formeSelectionnee.getX(), formeSelectionnee.getY());
+                        boolean fromCanvas = isInCanvas(formeSelectionnee.getX(), formeSelectionnee.getY());
+                        boolean toCanvas = isInCanvas(newX, newY);
+                        boolean toFormesBar = isInFormesBar(newX, newY);
+
+                        if ((fromFormesBar && toCanvas) || (fromCanvas && toFormesBar)) {
+                            AForme clone = (AForme) formeSelectionnee.clone();
+                            clone.setX(newX);
+                            clone.setY(newY);
+                            gestionnaire.ajouterForme(clone);
+                            canvas.repaint();
+                        } else if (fromCanvas && toCanvas) {
+                            // Déplacement sans clonage
+                            formeSelectionnee.setX(newX);
+                            formeSelectionnee.setY(newY);
+                            canvas.repaint();
+                        } 
+
+
                         formeSelectionnee = null;
-                        canvas.repaint();
                     } catch (CloneNotSupportedException ex) {
                         System.err.println("Clone not supported: " + ex.getMessage());
                     }
