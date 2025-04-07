@@ -13,10 +13,12 @@ public class Carre extends AForme {
         this.largeur = largeur;
     }
 
+    @Override
     public int getLongueur() {
         return longueur;
     }
 
+    @Override
     public int getLargeur() {
         return largeur;
     }
@@ -37,5 +39,12 @@ public class Carre extends AForme {
     public void accept(IVisitor visitor) {
         visitor.visiter(this);
     }
+
+    @Override
+    public boolean estDansZone(int x, int y) {
+        return (x >= getX() && x <= getX() + longueur && y >= getY() && y <= getY() + largeur);
+    }
+
+
 
 }

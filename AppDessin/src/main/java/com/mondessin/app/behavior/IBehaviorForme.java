@@ -9,4 +9,14 @@ public interface IBehaviorForme {
     int getX();
     
     int getY();
+
+    void setX(int x);
+
+    void setY(int y);
+
+    IBehaviorForme clone() throws CloneNotSupportedException;
+
+    boolean isClonable();
+
+    void setClonable(boolean clonable);
 }

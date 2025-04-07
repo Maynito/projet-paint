@@ -33,5 +33,22 @@ public class Cercle extends AForme {
         visitor.visiter(this);
     }
 
+    @Override
+    public boolean estDansZone(int x, int y) {
+        int dx = x - (getX() + rayon / 2);
+        int dy = y - (getY() + rayon / 2);
+        return dx * dx + dy * dy <= (rayon / 2) * (rayon / 2);
+    }
+
+    @Override
+    public int getLongueur() {
+        return 2 * rayon;
+    }
+
+    @Override
+    public int getLargeur() {
+        return 2 * rayon;
+    }
+
 }
 

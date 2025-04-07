@@ -15,4 +15,19 @@ public class TrashButton extends Abouton {
         visitor.visiter(this);
     }
 
+    @Override
+    public boolean estDansZone(int x, int y) {
+        return (x >= getX() && x <= getX() + getLongueur() && y >= getY() && y <= getY() + getLargeur());
+    }
+
+    @Override
+    public int getLargeur() {
+        return super.getLargeur();
+    }
+
+    @Override
+    public int getLongueur() {
+        return super.getLongueur();
+    }
+
 }

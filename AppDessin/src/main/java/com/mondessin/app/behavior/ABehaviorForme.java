@@ -1,12 +1,15 @@
 package com.mondessin.app.behavior;
 
-public abstract class ABehaviorForme implements IBehaviorForme {
+public abstract class ABehaviorForme implements IBehaviorForme, Cloneable {
     
     protected int x, y;
 
+    protected boolean clonable;
+
     protected String color;
 
-    public ABehaviorForme(int x, int y, String color) {
+    public ABehaviorForme(int x, int y, String color, boolean clonable) {
+        this.clonable = clonable;
         this.x = x;
         this.y = y;
         this.color = color;
@@ -27,4 +30,26 @@ public abstract class ABehaviorForme implements IBehaviorForme {
     public int getY() {
         return y;
     }
+
+    public void setX(int x) {
+        this.x = x;
+    }
+
+    public void setY(int y) {
+        this.y = y;
+    }
+
+    @Override
+    public ABehaviorForme clone() throws CloneNotSupportedException {
+        return (ABehaviorForme) super.clone();
+    }
+
+    public boolean isClonable() {
+        return clonable;
+    }
+
+    public void setClonable(boolean clonable) {
+        this.clonable = clonable;
+    }
+
 }
