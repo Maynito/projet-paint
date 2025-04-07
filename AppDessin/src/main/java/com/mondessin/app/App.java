@@ -10,6 +10,8 @@ import javax.swing.JPanel;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.List;
+import java.util.ArrayList;
 
 public class App extends JFrame
 {
@@ -21,11 +23,38 @@ public class App extends JFrame
     private int offsetX, offsetY;
 
     boolean isInFormesBar(int x, int y) {
-        return (x >= 10 && x <= 42 && y >= 10 && y <= 600);
+        return (x >= 10 && x < 42 && y >= 10 && y <= 600);
     }
 
     boolean isInCanvas(int x, int y) {
         return (x >= 42 && x <= 810 && y >= 42 && y <= 610);
+    }
+
+    Point getNextFormesBarSlot(List<AForme> formes) {
+        int startX = 14;
+        int startY = 42;
+        int slotHeight = 34;
+        int maxY = 600;
+    
+        for (int y = startY; y + slotHeight <= maxY; y += slotHeight) {
+            boolean slotOccupied = false;
+    
+            for (AForme f : formes) {
+                if (isInFormesBar(f.getX(), f.getY())) {
+                    // Seules les formes DANS la formbar sont prises en compte
+                    if (Math.abs(f.getY() - y) < slotHeight / 2) {
+                        slotOccupied = true;
+                        break;
+                    }
+                }
+            }
+    
+            if (!slotOccupied) {
+                return new Point(startX, y);
+            }
+        }
+    
+        return null; // plus de slots dispos
     }
 
     public App() {
@@ -79,8 +108,8 @@ public class App extends JFrame
                         boolean fromCanvas = isInCanvas(formeSelectionnee.getX(), formeSelectionnee.getY());
                         boolean toCanvas = isInCanvas(newX, newY);
                         boolean toFormesBar = isInFormesBar(newX, newY);
-
-                        if ((fromFormesBar && toCanvas) || (fromCanvas && toFormesBar)) {
+                        
+                        if ((fromFormesBar && toCanvas)) {
                             AForme clone = (AForme) formeSelectionnee.clone();
                             clone.setX(newX);
                             clone.setY(newY);
@@ -91,7 +120,18 @@ public class App extends JFrame
                             formeSelectionnee.setX(newX);
                             formeSelectionnee.setY(newY);
                             canvas.repaint();
-                        } 
+                        } else if ((fromCanvas && toFormesBar)) {
+                            AForme clone = (AForme) formeSelectionnee.clone();
+                            Point slot = getNextFormesBarSlot(gestionnaire.getFormes());
+                            if (slot != null) {
+                                clone.setX(slot.x);
+                                clone.setY(slot.y);
+                                gestionnaire.ajouterForme(clone);
+                                canvas.repaint();
+                            } else {
+                                System.out.println("Plus de place dans la FormesBar !");
+                            }
+                        }
 
 
                         formeSelectionnee = null;
@@ -112,7 +152,7 @@ public class App extends JFrame
 
         // basic shapes
         gestionnaire.ajouterForme(new Carre(20, 20, new ABehaviorForme(14, 46, "#0000FF", true) {}));
-        gestionnaire.ajouterForme(new Cercle(20, new ABehaviorForme(14, 74, "#0000FF",true) {}));
+        gestionnaire.ajouterForme(new Cercle(20, new ABehaviorForme(14, 80, "#0000FF",true) {}));
 
         // buttons
         gestionnaire.ajouterForme(new SaveButton(24,24,new ABehaviorForme(14, 14, "#000000", false) {}));
