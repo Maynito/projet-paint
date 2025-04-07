@@ -22,6 +22,15 @@ public class GestionnaireFormes extends AObservable {
         }
     }
 
+    public void supprimerForme(AForme forme) {
+        if (formes.remove(forme)) {
+            formeAjoutees.remove(forme);
+            notifyObservers(forme);
+        } else {
+            System.out.println("La forme n'existe pas.");
+        }
+    }
+
     public List<AForme> getFormes() {
         return formes;
     }

@@ -30,6 +30,10 @@ public class App extends JFrame
         return (x >= 42 && x <= 810 && y >= 42 && y <= 610);
     }
 
+    boolean isInTrash(int x, int y) {
+        return (x >= 14 && x <= 38 && y >= 572 && y <= 596);
+    }
+
     Point getNextFormesBarSlot(List<AForme> formes) {
         int startX = 14;
         int startY = 42;
@@ -116,21 +120,29 @@ public class App extends JFrame
                             gestionnaire.ajouterForme(clone);
                             canvas.repaint();
                         } else if (fromCanvas && toCanvas) {
-                            // Déplacement sans clonage
                             formeSelectionnee.setX(newX);
                             formeSelectionnee.setY(newY);
                             canvas.repaint();
-                        } else if ((fromCanvas && toFormesBar)) {
+                        } else if (fromCanvas && toFormesBar) {
                             AForme clone = (AForme) formeSelectionnee.clone();
                             Point slot = getNextFormesBarSlot(gestionnaire.getFormes());
                             if (slot != null) {
-                                clone.setX(slot.x);
-                                clone.setY(slot.y);
-                                gestionnaire.ajouterForme(clone);
+                                if (isInTrash(newX, newY)) {
+                                    gestionnaire.supprimerForme(formeSelectionnee);
+                                } else {
+                                    clone.setX(slot.x);
+                                    clone.setY(slot.y);
+                                    gestionnaire.ajouterForme(clone);
+                                }
                                 canvas.repaint();
                             } else {
                                 System.out.println("Plus de place dans la FormesBar !");
                             }
+                        } else if (fromFormesBar && toFormesBar) {
+                            if (isInTrash(newX, newY)) {
+                                gestionnaire.supprimerForme(formeSelectionnee);
+                                canvas.repaint();
+                            }    
                         }
 
 
