@@ -45,7 +45,6 @@ public class App extends JFrame
     
             for (AForme f : formes) {
                 if (isInFormesBar(f.getX(), f.getY())) {
-                    // Seules les formes DANS la formbar sont prises en compte
                     if (Math.abs(f.getY() - y) < slotHeight / 2) {
                         slotOccupied = true;
                         break;
@@ -58,7 +57,7 @@ public class App extends JFrame
             }
         }
     
-        return null; // plus de slots dispos
+        return null; 
     }
 
     public App() {
@@ -88,17 +87,17 @@ public class App extends JFrame
             public void mousePressed(MouseEvent e) {
                 int x = e.getX();
                 int y = e.getY();
-        
-                // Si on clique sur une forme dans la FormesBar
-                for (int i = gestionnaire.getFormes().size() - 1; i >= 0; i--) {
-                    AForme f = gestionnaire.getFormes().get(i);
-                    if (f.estDansZone(x, y)) {
-                        formeSelectionnee = f;
-                        offsetX = x - f.getX();
-                        offsetY = y - f.getY();
-                        break;
-                    }
+
+                ClickVisitor clickVisitor = new ClickVisitor(x, y);
+
+                clickVisitor.gererClick(gestionnaire.getFormes());
+
+                if (clickVisitor.getClickedForme() != null) {
+                    formeSelectionnee = clickVisitor.getClickedForme();
+                    offsetX = x - formeSelectionnee.getX();
+                    offsetY = y - formeSelectionnee.getY();
                 }
+        
             }
         
             @Override
@@ -112,22 +111,28 @@ public class App extends JFrame
                         boolean fromCanvas = isInCanvas(formeSelectionnee.getX(), formeSelectionnee.getY());
                         boolean toCanvas = isInCanvas(newX, newY);
                         boolean toFormesBar = isInFormesBar(newX, newY);
+                        boolean inTrash = isInTrash(newX, newY);
                         
+                        // Shapes in FormesBar to Canvas
                         if ((fromFormesBar && toCanvas)) {
                             AForme clone = (AForme) formeSelectionnee.clone();
                             clone.setX(newX);
                             clone.setY(newY);
                             gestionnaire.ajouterForme(clone);
                             canvas.repaint();
+
+                        // Shapes in Canvas to Canvas
                         } else if (fromCanvas && toCanvas) {
                             formeSelectionnee.setX(newX);
                             formeSelectionnee.setY(newY);
                             canvas.repaint();
+
+                        // Shapes in Canvas to FormesBar
                         } else if (fromCanvas && toFormesBar) {
                             AForme clone = (AForme) formeSelectionnee.clone();
                             Point slot = getNextFormesBarSlot(gestionnaire.getFormes());
                             if (slot != null) {
-                                if (isInTrash(newX, newY)) {
+                                if (inTrash) {
                                     gestionnaire.supprimerForme(formeSelectionnee);
                                 } else {
                                     clone.setX(slot.x);
@@ -138,15 +143,17 @@ public class App extends JFrame
                             } else {
                                 System.out.println("Plus de place dans la FormesBar !");
                             }
+
+                        // Shapes in FormesBar to Trash
                         } else if (fromFormesBar && toFormesBar) {
-                            if (isInTrash(newX, newY)) {
+                            if (inTrash) {
                                 gestionnaire.supprimerForme(formeSelectionnee);
                                 canvas.repaint();
                             }    
                         }
 
-
                         formeSelectionnee = null;
+
                     } catch (CloneNotSupportedException ex) {
                         System.err.println("Clone not supported: " + ex.getMessage());
                     }

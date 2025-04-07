@@ -94,5 +94,9 @@ public class ClickVisitor implements IVisitor {
         }
     }
 
+    public AForme getClickedForme() {
+        return clickedForme;
+    }
+
 
 }
