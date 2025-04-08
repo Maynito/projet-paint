@@ -66,6 +66,11 @@ public class AWT implements IDrawForme {
                 }
             }
 
+            // TODO : Implement right click to show context menu
+            // TODO : Context menu to change color, size, etc.
+
+            // TODO : Implement mouseDragged to allow dragging shapes
+
             @Override
             public void mouseReleased(MouseEvent e) {
                 if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
@@ -95,15 +100,13 @@ public class AWT implements IDrawForme {
 
                         // Shapes in Canvas to FormesBar
                         } else if (fromCanvas && toFormesBar) {
-                            AForme clone = (AForme) formeSelectionnee.clone();
                             Point slot = getNextFormesBarSlot(gestionnaire.getFormes());
                             if (slot != null) {
                                 if (inTrash) {
                                     gestionnaire.supprimerForme(formeSelectionnee);
                                 } else {
-                                    clone.setX(slot.x);
-                                    clone.setY(slot.y);
-                                    gestionnaire.ajouterForme(clone);
+                                    formeSelectionnee.setX(slot.x);
+                                    formeSelectionnee.setY(slot.y);
                                 }
                                 canvas.repaint();
                             } else {
