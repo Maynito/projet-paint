@@ -24,6 +24,7 @@ import java.awt.event.MouseMotionListener;
 import java.util.List;
 import java.util.ArrayList;
 
+
 public class AWT implements IDrawForme {
 
     private Graphics g;
@@ -340,8 +341,9 @@ public class AWT implements IDrawForme {
     }
 
     public void setDefaultUI(){
-        gestionnaire.ajouterForme(new Carre(800, 32, new ABehaviorForme(10, 10, "#FFFFFF", false) {})); 
-        gestionnaire.ajouterForme(new Carre(32, 568, new ABehaviorForme(10, 42, "#FFFFFF", false) {})); 
+        // TODO : add constant for the size of the canvas
+        gestionnaire.ajouterForme(new Carre(800, 32, new ABehaviorForme(10, 10, "#BBBBBB", false) {})); 
+        gestionnaire.ajouterForme(new Carre(32, 568, new ABehaviorForme(10, 42, "#BBBBBB", false) {})); 
         gestionnaire.ajouterForme(new Carre(768, 568, new ABehaviorForme(42, 42, "#FFFFFF" , false) {})); 
 
         // basic shapes
