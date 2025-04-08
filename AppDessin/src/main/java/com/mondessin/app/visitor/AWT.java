@@ -302,7 +302,7 @@ public class AWT implements IDrawForme {
     }
 
     boolean isInFormesBar(int x, int y) {
-        return (x >= 10 && x < 42 && y >= 10 && y <= 600);
+        return (x >= 10 && x <= 42 && y >= 10 && y <= 600);
     }
 
     boolean isInCanvas(int x, int y) {
@@ -310,11 +310,11 @@ public class AWT implements IDrawForme {
     }
 
     boolean isInTrash(int x, int y) {
-        return (x >= 14 && x <= 38 && y >= 572 && y <= 596);
+        return (x >= 10 && x <= 42 && y >= 572 && y <= 596);
     }
 
     Point getNextFormesBarSlot(List<AForme> formes) {
-        int startX = 14;
+        int startX = 16;
         int startY = 42;
         int slotHeight = 34;
         int maxY = 600;
@@ -345,8 +345,8 @@ public class AWT implements IDrawForme {
         gestionnaire.ajouterForme(new Carre(768, 568, new ABehaviorForme(42, 42, "#FFFFFF" , false) {})); 
 
         // basic shapes
-        gestionnaire.ajouterForme(new Carre(20, 20, new ABehaviorForme(14, 46, "#0000FF", true) {}));
-        gestionnaire.ajouterForme(new Cercle(20, new ABehaviorForme(14, 80, "#0000FF",true) {}));
+        gestionnaire.ajouterForme(new Carre(20, 20, new ABehaviorForme(16, 46, "#0000FF", true) {}));
+        gestionnaire.ajouterForme(new Cercle(20, new ABehaviorForme(16, 80, "#0000FF",true) {}));
 
         // buttons
         gestionnaire.ajouterForme(new SaveButton(24,24,new ABehaviorForme(14, 14, "#000000", false) {}));
