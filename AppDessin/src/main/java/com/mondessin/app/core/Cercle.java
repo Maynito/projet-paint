@@ -71,7 +71,7 @@ public class Cercle extends AForme {
     public void resizeToFit(int maxSize) {
         if (rayon * 2 > maxSize) {
             originalRayon = rayon;
-            rayon = maxSize / 2;
+            rayon = maxSize;
         }
     }
 
