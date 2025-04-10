@@ -6,10 +6,12 @@ import com.mondessin.app.visitor.IVisitor;
 public class Cercle extends AForme {
 
     private int rayon;
+    private int originalRayon;
 
     public Cercle(int rayon, IBehaviorForme behavior) {
         super(behavior);
         this.rayon = rayon;
+        this.originalRayon = rayon;
     }
 
     public int getRayon() {
@@ -63,6 +65,19 @@ public class Cercle extends AForme {
     @Override
     public void setRayon(int rayon) {
         this.rayon = rayon;
+    }
+
+    @Override
+    public void resizeToFit(int maxSize) {
+        if (rayon * 2 > maxSize) {
+            originalRayon = rayon;
+            rayon = maxSize / 2;
+        }
+    }
+
+    @Override
+    public void restoreOriginalSize() {
+        rayon = originalRayon;
     }
 
 }

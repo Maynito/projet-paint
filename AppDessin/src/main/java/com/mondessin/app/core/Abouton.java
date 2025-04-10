@@ -75,5 +75,15 @@ public abstract class Abouton extends AForme {
 
     }
 
+    @Override
+    public void resizeToFit(int maxSize) {
+        // Not applicable for buttons
+    }
+
+    @Override
+    public void restoreOriginalSize() {
+        // Not applicable for buttons
+    }
+
 
 }

@@ -201,6 +201,7 @@ public class AWT implements IDrawForme {
                             AForme clone = (AForme) formeSelectionnee.clone();
                             clone.setX(newX);
                             clone.setY(newY);
+                            clone.restoreOriginalSize();
                             gestionnaire.ajouterForme(clone);
                             canvas.repaint();
 
@@ -217,6 +218,7 @@ public class AWT implements IDrawForme {
                                 if (inTrash) {
                                     gestionnaire.supprimerForme(formeSelectionnee);
                                 } else {
+                                    formeSelectionnee.resizeToFit(22);
                                     formeSelectionnee.setX(slot.x);
                                     formeSelectionnee.setY(slot.y);
                                 }

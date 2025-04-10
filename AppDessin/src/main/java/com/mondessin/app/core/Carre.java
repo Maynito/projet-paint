@@ -6,11 +6,14 @@ import com.mondessin.app.visitor.IVisitor;
 public class Carre extends AForme {
 
     private int longueur, largeur;
+    private int originalLongueur, originalLargeur;
 
     public Carre(int longueur, int largeur, IBehaviorForme behavior) {
         super(behavior);
         this.longueur = longueur;
         this.largeur = largeur;
+        this.originalLongueur = longueur;
+        this.originalLargeur = largeur;
     }
 
     @Override
@@ -58,6 +61,24 @@ public class Carre extends AForme {
     @Override
     public void setRayon(int rayon) {
 
+    }
+
+    @Override
+    public void resizeToFit(int maxSize) {
+        originalLargeur = largeur;
+        originalLongueur = longueur;
+        int max = Math.max(longueur, largeur);
+        if (max > maxSize) {
+            double scale = (double) maxSize / max;
+            longueur = (int) (longueur * scale);
+            largeur = (int) (largeur * scale);
+        }
+    }
+
+    @Override
+    public void restoreOriginalSize() {
+        longueur = originalLongueur;
+        largeur = originalLargeur;
     }
 
 
