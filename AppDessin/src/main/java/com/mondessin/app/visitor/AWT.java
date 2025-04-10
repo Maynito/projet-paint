@@ -22,6 +22,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -33,6 +34,11 @@ public class AWT implements IDrawForme {
     private Canvas canvas;
     private AForme formeSelectionnee;
     private int offsetX, offsetY;
+    private AForme clone_forme;
+
+    private Rectangle selectionRect;
+    private boolean selectionActive = false;
+    private int startX, startY, endX, endY;
 
     public AWT(GestionnaireFormes gestionnaire) {
         this.gestionnaire = gestionnaire;
@@ -45,13 +51,37 @@ public class AWT implements IDrawForme {
 
     private Canvas createCanvas() {
         return new Canvas() {
+            BufferedImage buffer;
+            @Override
+            public void update(Graphics g) {
+                paint(g);
+            }
+
             @Override
             public void paint(Graphics g) {
-                AWT.this.g = g;
+                if (buffer == null) {
+                    buffer = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_ARGB);
+                }
+                Graphics2D g2d = buffer.createGraphics();
+
+                g2d.setColor(Color.WHITE);
+                g2d.fillRect(0, 0, getWidth(), getHeight());
+
+                AWT.this.g = g2d;
                 for (AForme forme : gestionnaire.getFormes()) {
                     forme.accept(AWT.this);
                 }
+                if (selectionRect != null) {
+                    g2d.setColor(Color.RED);
+                    g2d.drawRect(selectionRect.x, selectionRect.y, selectionRect.width, selectionRect.height);
+                }
+
+                g2d.dispose();  
+
+                g.drawImage(buffer, 0, 0, null);
+
             }
+        
         };
     }
 
@@ -75,7 +105,9 @@ public class AWT implements IDrawForme {
     }
 
     public void initListeners() {
+        canvas.setFocusable(true);
         canvas.addMouseListener(new MouseAdapter() {
+
             @Override
             public void mousePressed(MouseEvent e) {
                 ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY());
@@ -171,20 +203,29 @@ public class AWT implements IDrawForme {
                 } 
                 // clique gauche
                 else if (e.getButton() == MouseEvent.BUTTON1) {
-                    if (formeSelectionnee != null) {
+                    if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                         offsetX = e.getX() - formeSelectionnee.getX();
                         offsetY = e.getY() - formeSelectionnee.getY();
+                    } else {
+                        formeSelectionnee = null;
+                        startX = e.getX();
+                        startY = e.getY();
+                        selectionActive = true;
+                        selectionRect = new Rectangle(startX, startY, 0, 0);
                     }
                 }
             }
 
-            // TODO : Implement right click to show context menu
-            // TODO : Context menu to change color, size, etc.
-
-            // TODO : Implement mouseDragged to allow dragging shapes
-
             @Override
             public void mouseReleased(MouseEvent e) {
+                gestionnaire.supprimerForme(clone_forme);
+                clone_forme = null;
+                if (selectionActive) {
+                    selectionActive = false;
+                    canvas.repaint();
+                    selectionRect = null;
+                }
+                // Drag and drop logic
                 if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                     try {
                         int newX = e.getX() - offsetX;
@@ -217,6 +258,9 @@ public class AWT implements IDrawForme {
                             if (slot != null) {
                                 if (inTrash) {
                                     gestionnaire.supprimerForme(formeSelectionnee);
+                                    formeSelectionnee = null;
+                                    selectionActive = false;
+                                    selectionRect = null;
                                 } else {
                                     formeSelectionnee.resizeToFit(22);
                                     formeSelectionnee.setX(slot.x);
@@ -241,6 +285,43 @@ public class AWT implements IDrawForme {
                         System.err.println("Clone not supported: " + ex.getMessage());
                     }
                 }
+                
+            }
+        });
+
+        canvas.addMouseMotionListener(new MouseMotionListener() {
+
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                // Logic for dragging and selecting shapes
+                if (selectionActive) {
+                    endX = e.getX();
+                    endY = e.getY();
+                    selectionRect.setBounds(Math.min(startX, endX), Math.min(startY, endY),
+                            Math.abs(endX - startX), Math.abs(endY - startY));
+                    canvas.repaint();
+                }
+                if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable() && gestionnaire.getFormes().contains(formeSelectionnee)) {
+                    // Drag and drop logic
+                    if (clone_forme == null) {
+                        try {
+                            clone_forme = (AForme) formeSelectionnee.clone();
+                            gestionnaire.ajouterForme(clone_forme);
+                        } catch (CloneNotSupportedException ex) {
+                            System.err.println("Clone not supported: " + ex.getMessage());
+                        }
+                    }
+                    int newX = e.getX() - offsetX;
+                    int newY = e.getY() - offsetY;
+                    clone_forme.setX(newX);
+                    clone_forme.setY(newY);
+                    canvas.repaint();
+                }
+            }
+
+            @Override
+            public void mouseMoved(MouseEvent e) {
+                // Logic for mouse movement
             }
         });
     }
