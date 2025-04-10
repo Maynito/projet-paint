@@ -50,5 +50,20 @@ public class Cercle extends AForme {
         return 2 * rayon;
     }
 
+    @Override
+    public void setLongueur(int longueur) {
+
+    }
+
+    @Override
+    public void setLargeur(int largeur) {
+
+    }
+
+    @Override
+    public void setRayon(int rayon) {
+        this.rayon = rayon;
+    }
+
 }
 

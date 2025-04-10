@@ -30,4 +30,5 @@ public class TrashButton extends Abouton {
         return super.getLongueur();
     }
 
+
 }

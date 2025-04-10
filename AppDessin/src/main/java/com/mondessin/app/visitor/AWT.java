@@ -16,6 +16,7 @@ import com.mondessin.app.behavior.ABehaviorForme;
 import com.mondessin.app.visitor.ClickVisitor;
 
 import java.awt.*;
+
 import javax.swing.ImageIcon;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -54,6 +55,25 @@ public class AWT implements IDrawForme {
         };
     }
 
+    public String colortoHex(String color) {
+        switch (color) {
+            case "Red":
+                return "#FF0000";
+            case "Green":
+                return "#00FF00";
+            case "Blue":
+                return "#0000FF";
+            case "Yellow":
+                return "#FFFF00";
+            case "Black":
+                return "#000000";
+            case "White":
+                return "#FFFFFF";
+            default:
+                return "#000000";
+        }
+    }
+
     public void initListeners() {
         canvas.addMouseListener(new MouseAdapter() {
             @Override
@@ -61,9 +81,100 @@ public class AWT implements IDrawForme {
                 ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY());
                 clickVisitor.gererClick(gestionnaire.getFormes());
                 formeSelectionnee = clickVisitor.getClickedForme();
-                if (formeSelectionnee != null) {
-                    offsetX = e.getX() - formeSelectionnee.getX();
-                    offsetY = e.getY() - formeSelectionnee.getY();
+                // clique droit
+                if (e.getButton() == MouseEvent.BUTTON3) {
+                    if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
+                        PopupMenu popupMenu = new PopupMenu();
+                        MenuItem changeColor = new MenuItem("Change Color");
+                        MenuItem changeSize = new MenuItem("Change Size");
+
+                        popupMenu.add(changeColor);
+                        popupMenu.add(changeSize);
+
+                        canvas.add(popupMenu);
+                        popupMenu.show(canvas, e.getX(), e.getY());
+
+                        PopupMenu colorMenu = new PopupMenu("Chose a color");
+                        String[] colors = {"Red", "Green", "Blue", "Yellow", "Black", "White"};
+
+                        for (String color : colors) {
+                            MenuItem colorItem = new MenuItem(color);
+                            colorItem.addActionListener(event -> {
+                                    String hexColor = colortoHex(color);
+                                    formeSelectionnee.getBehavior().setColor(hexColor);
+                                    canvas.repaint();
+                                
+                            });
+                            colorMenu.add(colorItem);
+                        }
+
+                        changeColor.addActionListener(event -> {
+                            canvas.add(colorMenu);
+                            colorMenu.show(canvas, e.getX(), e.getY());
+                        });
+
+                        changeSize.addActionListener(event -> {
+                            Frame sizeFrame = new Frame("Edit Size");
+                            sizeFrame.setLayout(new FlowLayout());
+                            sizeFrame.setSize(250, 150);
+                        
+                            // Exemples de composants partagés
+                            Label label1 = new Label();
+                            TextField field1 = new TextField(10);
+                        
+                            Label label2 = new Label();
+                            TextField field2 = new TextField(10);
+                        
+                            Button applyButton = new Button("Apply");
+                        
+                            if (formeSelectionnee instanceof Carre) {                                
+                                sizeFrame.add(label1);
+                                sizeFrame.add(field1);
+                                sizeFrame.add(label2);
+                                sizeFrame.add(field2);
+                        
+                                applyButton.addActionListener(e2 -> {
+                                    try {
+                                        int longueur = Integer.parseInt(field1.getText());
+                                        int largeur = Integer.parseInt(field2.getText());
+                                        formeSelectionnee.setLongueur(longueur);
+                                        formeSelectionnee.setLargeur(largeur);
+                                        canvas.repaint();
+                                        sizeFrame.dispose();
+                                    } catch (NumberFormatException ex) {
+                                        System.out.println("Invalid number");
+                                    }
+                                });
+                        
+                            } else if (formeSelectionnee instanceof Cercle) {
+                        
+                                sizeFrame.add(label1);
+                                sizeFrame.add(field1);
+                        
+                                applyButton.addActionListener(e2 -> {
+                                    try {
+                                        int radius = Integer.parseInt(field1.getText());
+                                        formeSelectionnee.setRayon(radius);
+                                        canvas.repaint();
+                                        sizeFrame.dispose();
+                                    } catch (NumberFormatException ex) {
+                                        System.out.println("Invalid number");
+                                    }
+                                });
+                        
+                            }
+                        
+                            sizeFrame.add(applyButton);
+                            sizeFrame.setVisible(true);
+                        });
+                    }
+                } 
+                // clique gauche
+                else if (e.getButton() == MouseEvent.BUTTON1) {
+                    if (formeSelectionnee != null) {
+                        offsetX = e.getX() - formeSelectionnee.getX();
+                        offsetY = e.getY() - formeSelectionnee.getY();
+                    }
                 }
             }
 

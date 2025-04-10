@@ -60,5 +60,20 @@ public abstract class Abouton extends AForme {
         return largeur;
     }
 
+    @Override
+    public void setLongueur(int longueur) {
+        this.longueur = longueur;
+    }
+
+    @Override
+    public void setLargeur(int largeur) {
+        this.largeur = largeur;
+    }
+
+    @Override
+    public void setRayon(int rayon) {
+
+    }
+
 
 }

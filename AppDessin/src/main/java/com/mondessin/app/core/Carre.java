@@ -45,6 +45,20 @@ public class Carre extends AForme {
         return (x >= getX() && x <= getX() + longueur && y >= getY() && y <= getY() + largeur);
     }
 
+    @Override
+    public void setLongueur(int longueur) {
+        this.longueur = longueur;
+    }
+
+    @Override
+    public void setLargeur(int largeur) {
+        this.largeur = largeur;
+    }
+
+    @Override
+    public void setRayon(int rayon) {
+
+    }
 
 
 }

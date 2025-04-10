@@ -41,6 +41,12 @@ public abstract class AForme extends AObservable implements IForme {
 
     public abstract int getLargeur();
 
+    public abstract void setLongueur(int longueur);
+
+    public abstract void setLargeur(int largeur);
+
+    public abstract void setRayon(int rayon);
+
     public AForme clone() throws CloneNotSupportedException {
         AForme copy = (AForme) super.clone();
         copy.behavior = behavior.clone();
