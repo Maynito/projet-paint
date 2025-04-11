@@ -1,6 +1,6 @@
 package com.mondessin.app.behavior;
 
-public abstract class ABehaviorForme implements IBehaviorForme, Cloneable {
+public class ABehaviorForme implements IBehaviorForme, Cloneable {
     
     protected int x, y;
 

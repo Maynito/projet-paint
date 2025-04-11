@@ -2,6 +2,7 @@ package com.mondessin.app.visitor;
 
 import com.mondessin.app.core.Carre;
 import com.mondessin.app.core.Cercle;
+import com.mondessin.app.core.CompositeForme;
 import com.mondessin.app.core.SaveButton;
 import com.mondessin.app.core.LoadButton;
 import com.mondessin.app.core.RedoButton;
@@ -14,6 +15,7 @@ import com.mondessin.app.visitor.IDrawForme;
 import com.mondessin.app.visitor.IVisitor;
 import com.mondessin.app.behavior.ABehaviorForme;
 import com.mondessin.app.visitor.ClickVisitor;
+import com.mondessin.app.visitor.UIDimension;
 
 import java.awt.*;
 
@@ -38,6 +40,7 @@ public class AWT implements IDrawForme {
 
     private Rectangle selectionRect;
     private boolean selectionActive = false;
+    private boolean draggingComposite = false;
     private int startX, startY, endX, endY;
 
     public AWT(GestionnaireFormes gestionnaire) {
@@ -206,6 +209,12 @@ public class AWT implements IDrawForme {
                     if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                         offsetX = e.getX() - formeSelectionnee.getX();
                         offsetY = e.getY() - formeSelectionnee.getY();
+                    } else if (isCompositeForme(e.getX(), e.getY())) {
+                        // il faut traiter le composite
+                        System.out.println("CompositeForme : " + formeSelectionnee.getClass().getSimpleName());
+                        offsetX = e.getX();
+                        offsetY = e.getY();
+                        draggingComposite = true;
                     } else {
                         formeSelectionnee = null;
                         startX = e.getX();
@@ -220,7 +229,33 @@ public class AWT implements IDrawForme {
             public void mouseReleased(MouseEvent e) {
                 gestionnaire.supprimerForme(clone_forme);
                 clone_forme = null;
-                if (selectionActive) {
+                if (draggingComposite) {
+                    draggingComposite = false;
+                    formeSelectionnee = null;
+                }
+                if (selectionActive && !(formeSelectionnee instanceof CompositeForme)) {
+                    CompositeForme groupe = new CompositeForme(endX, endY, new ABehaviorForme(startX, startY, "#000000", false) {});
+                    
+                    List<AForme> formesAajouter = new ArrayList<>();
+
+                    for (AForme forme : gestionnaire.getFormes()) {
+                        if (forme.getX() > selectionRect.x && forme.getX() < selectionRect.x + selectionRect.width &&
+                            forme.getY() > selectionRect.y && forme.getY() < selectionRect.y + selectionRect.height) {
+                            System.out.println("Forme sélectionnée : " + forme.getClass().getSimpleName());
+                            formesAajouter.add(forme);
+                        } 
+                    }
+
+                    if (formesAajouter.size() > 0) {
+                        for (AForme forme : formesAajouter) {
+                            groupe.ajouterForme(forme);
+                            gestionnaire.supprimerForme(forme);
+                        }
+                        gestionnaire.ajouterForme(groupe);
+                    } else {
+                        System.out.println("Aucune forme sélectionnée.");
+                    }
+                    
                     selectionActive = false;
                     canvas.repaint();
                     selectionRect = null;
@@ -294,6 +329,24 @@ public class AWT implements IDrawForme {
             @Override
             public void mouseDragged(MouseEvent e) {
                 // Logic for dragging and selecting shapes
+                if (draggingComposite) {
+                    CompositeForme composite = (CompositeForme) formeSelectionnee;
+                    int deltaX = e.getX() - offsetX;
+                    int deltaY = e.getY() - offsetY;
+                    composite.setX(deltaX + composite.getX());
+                    composite.setY(deltaY + composite.getY());
+                    composite.setEndX(deltaX + composite.getEndX());
+                    composite.setEndY(deltaY + composite.getEndY());
+
+                    for (AForme forme : composite.getFormes()) {
+                        forme.setX(deltaX + forme.getX());
+                        forme.setY(deltaY + forme.getY());
+                    }
+                    offsetX = e.getX();
+                    offsetY = e.getY();
+
+                    canvas.repaint();
+                }
                 if (selectionActive) {
                     endX = e.getX();
                     endY = e.getY();
@@ -329,7 +382,6 @@ public class AWT implements IDrawForme {
 
     @Override
     public void draw(Cercle c) {
-        System.out.println("Drawing a circle using AWT");
         if (g != null) {
             int x = c.getX();
             int y = c.getY();
@@ -348,7 +400,6 @@ public class AWT implements IDrawForme {
     
     @Override
     public void draw(Carre c) {
-        System.out.println("Drawing a square using AWT");
         if (g != null) {
             int x = c.getX();
             int y = c.getY();
@@ -368,9 +419,17 @@ public class AWT implements IDrawForme {
     }
 
     @Override
+    public void draw(CompositeForme cf) {
+        for (AForme forme : cf.getFormes()) {
+            if (forme instanceof Carre)
+                draw((Carre) forme);
+            else if (forme instanceof Cercle)
+                draw((Cercle) forme);
+        }
+    }
+
+    @Override
     public void draw(SaveButton s) {
-        System.out.println("Drawing a save button using AWT");
-        
         if (s.getImageIcon() != null && g != null) {
             int x = s.getX();
             int y = s.getY();
@@ -387,8 +446,6 @@ public class AWT implements IDrawForme {
 
     @Override
     public void draw(LoadButton l) {
-        System.out.println("Drawing a load button using AWT");
-
         if (l.getImageIcon() != null && g != null) {
             int x = l.getX();
             int y = l.getY();
@@ -405,8 +462,6 @@ public class AWT implements IDrawForme {
 
     @Override
     public void draw(TrashButton t) {
-        System.out.println("Drawing a trash button using AWT");
-
         if (t.getImageIcon() != null && g != null) {
             int x = t.getX();
             int y = t.getY();
@@ -423,8 +478,6 @@ public class AWT implements IDrawForme {
 
     @Override
     public void draw(UndoButton u) {
-        System.out.println("Drawing an undo button using AWT");
-
         if (u.getImageIcon() != null && g != null) {
             int x = u.getX();
             int y = u.getY();
@@ -441,8 +494,6 @@ public class AWT implements IDrawForme {
 
     @Override
     public void draw(RedoButton r) {
-        System.out.println("Drawing a redo button using AWT");
-
         if (r.getImageIcon() != null && g != null) {
             int x = r.getX();
             int y = r.getY();
@@ -492,28 +543,49 @@ public class AWT implements IDrawForme {
         draw(r);
     }
 
+    @Override
+    public void visiter(CompositeForme cf) {
+        draw(cf);
+    }
+
 
     public void setGraphics(Graphics g) {
         this.g = g;
     }
 
     boolean isInFormesBar(int x, int y) {
-        return (x >= 10 && x <= 42 && y >= 10 && y <= 600);
+        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= 0 && y <= UIDimension.HAUTEUR_FENETRE);
     }
 
     boolean isInCanvas(int x, int y) {
-        return (x >= 42 && x <= 810 && y >= 42 && y <= 610);
+        return (x >= UIDimension.LARGEUR_MENU && x <= UIDimension.LARGEUR_FENETRE && y >= UIDimension.LARGEUR_MENU && y <= UIDimension.HAUTEUR_FENETRE);
     }
 
     boolean isInTrash(int x, int y) {
-        return (x >= 10 && x <= 42 && y >= 572 && y <= 596);
+        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= UIDimension.HAUTEUR_FENETRE - (2* UIDimension.LARGEUR_MENU) && y <= UIDimension.HAUTEUR_FENETRE - UIDimension.LARGEUR_MENU);
+    }
+
+    boolean isCompositeForme(int x, int y) {
+        for (AForme forme : gestionnaire.getFormes()) {
+            if (forme instanceof CompositeForme) {
+                CompositeForme composite = (CompositeForme) forme;
+                int compositeX = composite.getX();
+                int compositeY = composite.getY();
+                int compositeEndX = composite.getEndX();
+                int compositeEndY = composite.getEndY();
+                if (x >= compositeX && x <= compositeEndX && y >= compositeY && y <= compositeEndY) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     Point getNextFormesBarSlot(List<AForme> formes) {
-        int startX = 16;
-        int startY = 42;
-        int slotHeight = 34;
-        int maxY = 600;
+        int startX = UIDimension.LARGEUR_MENU / 5;
+        int startY = UIDimension.LARGEUR_MENU + 10;
+        int slotHeight = UIDimension.TAILLE_BOUTON + 10;
+        int maxY = UIDimension.HAUTEUR_FENETRE - (2*UIDimension.LARGEUR_MENU) - 10;
     
         for (int y = startY; y + slotHeight <= maxY; y += slotHeight) {
             boolean slotOccupied = false;
@@ -537,20 +609,22 @@ public class AWT implements IDrawForme {
 
     public void setDefaultUI(){
         // TODO : add constant for the size of the canvas
-        gestionnaire.ajouterForme(new Carre(800, 32, new ABehaviorForme(10, 10, "#BBBBBB", false) {})); 
-        gestionnaire.ajouterForme(new Carre(32, 568, new ABehaviorForme(10, 42, "#BBBBBB", false) {})); 
-        gestionnaire.ajouterForme(new Carre(768, 568, new ABehaviorForme(42, 42, "#FFFFFF" , false) {})); 
+        gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_FENETRE, UIDimension.LARGEUR_MENU, new ABehaviorForme(0, 0, "#BBBBBB", false) {})); 
+        gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_MENU, UIDimension.HAUTEUR_FENETRE - UIDimension.LARGEUR_MENU, 
+            new ABehaviorForme(0, UIDimension.LARGEUR_MENU, "#BBBBBB", false) {})); 
+        gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_FENETRE - UIDimension.LARGEUR_MENU, UIDimension.HAUTEUR_FENETRE - UIDimension.LARGEUR_MENU, 
+            new ABehaviorForme(UIDimension.LARGEUR_MENU, UIDimension.LARGEUR_MENU, "#FFFFFF" , false) {})); 
 
         // basic shapes
-        gestionnaire.ajouterForme(new Carre(20, 20, new ABehaviorForme(16, 46, "#0000FF", true) {}));
-        gestionnaire.ajouterForme(new Cercle(20, new ABehaviorForme(16, 80, "#0000FF",true) {}));
+        gestionnaire.ajouterForme(new Carre(UIDimension.TAILLE_BOUTON, UIDimension.TAILLE_BOUTON, new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.LARGEUR_MENU + 10, "#0000FF", true) {}));
+        gestionnaire.ajouterForme(new Cercle(UIDimension.TAILLE_BOUTON, new ABehaviorForme(UIDimension.LARGEUR_MENU / 5 , UIDimension.LARGEUR_MENU * 2 + 10 , "#0000FF",true) {}));
 
         // buttons
-        gestionnaire.ajouterForme(new SaveButton(24,24,new ABehaviorForme(14, 14, "#000000", false) {}));
-        gestionnaire.ajouterForme(new LoadButton(24,24,new ABehaviorForme(42, 14, "#000000", false) {}));
-        gestionnaire.ajouterForme(new UndoButton(24,24,new ABehaviorForme(70, 14, "#000000", false) {}));
-        gestionnaire.ajouterForme(new RedoButton(24,24,new ABehaviorForme(98, 14, "#000000", false) {}));
-        gestionnaire.ajouterForme(new TrashButton(24,24,new ABehaviorForme(14, 572, "#000000", false) {}));
+        gestionnaire.ajouterForme(new SaveButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new LoadButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new UndoButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU * 2 + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new RedoButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU * 3 + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new TrashButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.HAUTEUR_FENETRE - (2*UIDimension.LARGEUR_MENU), "#000000", false) {}));
 
     }
 }

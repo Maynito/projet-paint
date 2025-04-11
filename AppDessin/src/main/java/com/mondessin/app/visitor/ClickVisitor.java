@@ -22,6 +22,10 @@ public class ClickVisitor implements IVisitor {
         return (mouseX >= x && mouseX <= x + width && mouseY >= y && mouseY <= y + height);
     }
 
+    private boolean isInsideComposite(int x, int y, int endX, int endY) {
+        return (mouseX >= x && mouseX <= endX && mouseY >= y && mouseY <= endY);
+    }
+
     private boolean isInsideCircle(int centerX, int centerY, int radius) {
         int dx = mouseX - (centerX + radius / 2);
         int dy = mouseY - (centerY + radius / 2);
@@ -56,6 +60,21 @@ public class ClickVisitor implements IVisitor {
     public void visiter(Carre c) {
         if (isInside(c.getX(), c.getY(), c.getLongueur(), c.getLargeur())) {
             clickedForme = c;
+        }
+    }
+
+    @Override
+    public void visiter(CompositeForme c) {
+        if (isInsideComposite(c.getX(), c.getY(), c.getEndX() , c.getEndY())) {
+            System.out.println("CompositeForme clicked");
+            ClickVisitor subVisitor = new ClickVisitor(mouseX, mouseY);
+            subVisitor.gererClick(c.getFormes());
+            if (subVisitor.getClickedForme() != null) {
+                clickedForme = subVisitor.getClickedForme();
+            } else {
+                clickedForme = c;
+            }
+            
         }
     }
 

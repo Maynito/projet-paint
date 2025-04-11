@@ -14,7 +14,7 @@ public class App extends JFrame
 
     public App() {
         setTitle("Mon dessin");
-        setSize(900, 700);
+        setSize(UIDimension.LARGEUR_FENETRE, UIDimension.HAUTEUR_FENETRE);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         awtdrawer = new AWT(new GestionnaireFormes());

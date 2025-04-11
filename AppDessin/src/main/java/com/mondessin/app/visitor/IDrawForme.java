@@ -7,10 +7,12 @@ import com.mondessin.app.core.RedoButton;
 import com.mondessin.app.core.SaveButton;
 import com.mondessin.app.core.TrashButton;
 import com.mondessin.app.core.UndoButton;
+import com.mondessin.app.core.CompositeForme;
 
 public interface IDrawForme extends IVisitor {
     void draw(Cercle c);
     void draw(Carre c);
+    void draw(CompositeForme cf);
     void draw(SaveButton s);
     void draw(LoadButton l);
     void draw(TrashButton t);
