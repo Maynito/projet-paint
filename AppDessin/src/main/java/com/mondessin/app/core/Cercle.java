@@ -8,6 +8,8 @@ public class Cercle extends AForme {
     private int rayon;
     private int originalRayon;
 
+    private int compositeX, compositeY;
+
     public Cercle(int rayon, IBehaviorForme behavior) {
         super(behavior);
         this.rayon = rayon;
@@ -79,6 +81,23 @@ public class Cercle extends AForme {
     public void restoreOriginalSize() {
         rayon = originalRayon;
     }
+    
+    public void setCompositeX(int compositeX) {
+        this.compositeX = compositeX;
+    }
+
+    public void setCompositeY(int compositeY) {
+        this.compositeY = compositeY;
+    }
+
+    public int getCompositeX() {
+        return compositeX;
+    }
+
+    public int getCompositeY() {
+        return compositeY;
+    }
+
 
 }
 

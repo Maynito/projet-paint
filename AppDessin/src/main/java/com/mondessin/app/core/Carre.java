@@ -8,6 +8,8 @@ public class Carre extends AForme {
     private int longueur, largeur;
     private int originalLongueur, originalLargeur;
 
+    private int compositeX, compositeY;
+
     public Carre(int longueur, int largeur, IBehaviorForme behavior) {
         super(behavior);
         this.longueur = longueur;
@@ -79,6 +81,22 @@ public class Carre extends AForme {
     public void restoreOriginalSize() {
         longueur = originalLongueur;
         largeur = originalLargeur;
+    }
+
+    public int getCompositeX() {
+        return compositeX;
+    }
+
+    public void setCompositeX(int compositeX) {
+        this.compositeX = compositeX;
+    }
+
+    public int getCompositeY() {
+        return compositeY;
+    }
+
+    public void setCompositeY(int compositeY) {
+        this.compositeY = compositeY;
     }
 
 

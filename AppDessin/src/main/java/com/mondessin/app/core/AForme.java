@@ -9,6 +9,8 @@ public abstract class AForme extends AObservable implements IForme {
     protected IBehaviorForme behavior;
     protected int x, y;
 
+    private int compositeX, compositeY;
+
     public AForme(IBehaviorForme behavior) {
         this.behavior = behavior;
         this.x = behavior.getX();
@@ -59,6 +61,26 @@ public abstract class AForme extends AObservable implements IForme {
 
     public IBehaviorForme getBehavior() {
         return behavior;
+    }
+
+    public void setBehavior(IBehaviorForme behavior) {
+        this.behavior = behavior;
+    }
+
+    public int getCompositeX() {
+        return compositeX;
+    }
+
+    public int getCompositeY() {
+        return compositeY;
+    }
+
+    public void setCompositeX(int compositeX) {
+        this.compositeX = compositeX;
+    }
+
+    public void setCompositeY(int compositeY) {
+        this.compositeY = compositeY;
     }
 
 }

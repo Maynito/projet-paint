@@ -116,9 +116,71 @@ public class AWT implements IDrawForme {
                 ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY());
                 clickVisitor.gererClick(gestionnaire.getFormes());
                 formeSelectionnee = clickVisitor.getClickedForme();
+
                 // clique droit
                 if (e.getButton() == MouseEvent.BUTTON3) {
-                    if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
+                    if(selectionRect != null && selectionRect.contains(e.getPoint())) {
+                        PopupMenu popupMenu = new PopupMenu("Selection Rect");
+
+                        MenuItem grouper = new MenuItem("Grouper");
+
+                        popupMenu.add(grouper);
+                        
+                        canvas.add(popupMenu);
+
+                        popupMenu.show(canvas, e.getX(), e.getY());
+
+                        // bouton pour grouper un composite
+                        grouper.addActionListener(ev -> {
+                            CompositeForme groupe = new CompositeForme(endX, endY, new ABehaviorForme(0, 0, "#000000", true) {});
+                    
+                            List<AForme> formesAajouter = new ArrayList<>();
+        
+                            for (AForme forme : gestionnaire.getFormes()) {
+                                if (forme.getX() > selectionRect.x && forme.getX() < selectionRect.x + selectionRect.width &&
+                                    forme.getY() > selectionRect.y && forme.getY() < selectionRect.y + selectionRect.height) {
+                                    if (forme instanceof CompositeForme) {
+                                        break;
+                                    }
+                                    System.out.println("Forme sélectionnée : " + forme.getClass().getSimpleName());
+                                    formesAajouter.add(forme);
+                                } 
+                            }
+        
+                            if (formesAajouter.size() > 0) {
+                                for (AForme forme : formesAajouter) {
+                                    groupe.ajouterForme(forme);
+                                    gestionnaire.supprimerForme(forme);
+                                }
+                                gestionnaire.ajouterForme(groupe);
+                            }
+                            groupe.updateContour();
+                            selectionRect = null;
+                            canvas.repaint();
+                        });
+
+                    } else if (formeSelectionnee instanceof CompositeForme) {
+                        PopupMenu popupMenu = new PopupMenu("Composite Forme");
+
+                        MenuItem dissocier = new MenuItem("Degrouper");
+
+                        popupMenu.add(dissocier);
+
+                        canvas.add(popupMenu);
+                        popupMenu.show(canvas, e.getX(), e.getY());
+
+                        dissocier.addActionListener(event -> {
+                            CompositeForme composite = (CompositeForme) formeSelectionnee;
+                            for (AForme forme : composite.getFormes()) {
+                                gestionnaire.ajouterForme(forme);
+                            }
+                            gestionnaire.supprimerForme(composite);
+                            canvas.repaint();
+                        });
+
+                    }
+
+                    else if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                         PopupMenu popupMenu = new PopupMenu();
                         MenuItem changeColor = new MenuItem("Change Color");
                         MenuItem changeSize = new MenuItem("Change Size");
@@ -229,38 +291,7 @@ public class AWT implements IDrawForme {
             public void mouseReleased(MouseEvent e) {
                 gestionnaire.supprimerForme(clone_forme);
                 clone_forme = null;
-                if (draggingComposite) {
-                    draggingComposite = false;
-                    formeSelectionnee = null;
-                }
-                if (selectionActive && !(formeSelectionnee instanceof CompositeForme)) {
-                    CompositeForme groupe = new CompositeForme(endX, endY, new ABehaviorForme(startX, startY, "#000000", true) {});
-                    
-                    List<AForme> formesAajouter = new ArrayList<>();
-
-                    for (AForme forme : gestionnaire.getFormes()) {
-                        if (forme.getX() > selectionRect.x && forme.getX() < selectionRect.x + selectionRect.width &&
-                            forme.getY() > selectionRect.y && forme.getY() < selectionRect.y + selectionRect.height) {
-                            if (forme instanceof CompositeForme) {
-                                break;
-                            }
-                            System.out.println("Forme sélectionnée : " + forme.getClass().getSimpleName());
-                            formesAajouter.add(forme);
-                        } 
-                    }
-
-                    if (formesAajouter.size() > 0) {
-                        for (AForme forme : formesAajouter) {
-                            groupe.ajouterForme(forme);
-                            gestionnaire.supprimerForme(forme);
-                        }
-                        gestionnaire.ajouterForme(groupe);
-                    }
-                    groupe.updateContour();
-                    selectionActive = false;
-                    canvas.repaint();
-                    selectionRect = null;
-                }
+                selectionActive = false;
                 // Drag and drop logic
                 if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                     try {
@@ -272,6 +303,41 @@ public class AWT implements IDrawForme {
                         boolean toCanvas = isInCanvas(newX, newY);
                         boolean toFormesBar = isInFormesBar(newX, newY);
                         boolean inTrash = isInTrash(newX, newY);
+
+                        if (formeSelectionnee instanceof CompositeForme) {
+                            CompositeForme composite = (CompositeForme) formeSelectionnee;
+                            if (isInCanvas(e.getX(), e.getY())) {
+                                composite.setX(e.getX() - offsetX);
+                                composite.setY(e.getY() - offsetY);
+                                composite.restoreOriginalSize();
+                                canvas.repaint();
+                            } else if (isInFormesBar(e.getX() , e.getY() )) {
+                                Point slot = getNextFormesBarSlot(gestionnaire.getFormes());
+                                if (slot != null) {
+                                    composite.setX(slot.x);
+                                    composite.setY(slot.y);
+                                    composite.resizeToFit(25);
+                                    for (AForme forme : composite.getFormes()) {
+                                        // Calculer la position relative de chaque forme dans le composite
+                                        int relativeX = forme.getX() - composite.getX();
+                                        int relativeY = forme.getY() - composite.getY();
+                            
+                                        // Déplacer la forme interne par rapport à la position du composite dans la FormesBar
+                                        forme.setX(slot.x + relativeX);
+                                        forme.setY(slot.y + relativeY);
+                                    }
+                                    gestionnaire.ajouterForme(composite);
+                                    canvas.repaint();
+                                }
+                            } else if (isInTrash(e.getX(), e.getY())) {
+                                gestionnaire.supprimerForme(composite);
+                                selectionActive = false;
+                                selectionRect = null;
+                                canvas.repaint();
+                            } 
+                            formeSelectionnee = null;
+                            return; // Quittez la méthode après avoir traité le CompositeForme
+                        }
                         
                         // Shapes in FormesBar to Canvas
                         if ((fromFormesBar && toCanvas)) {
@@ -298,7 +364,7 @@ public class AWT implements IDrawForme {
                                     selectionActive = false;
                                     selectionRect = null;
                                 } else {
-                                    formeSelectionnee.resizeToFit(22);
+                                    formeSelectionnee.resizeToFit(20);
                                     formeSelectionnee.setX(slot.x);
                                     formeSelectionnee.setY(slot.y);
                                 }
@@ -344,6 +410,9 @@ public class AWT implements IDrawForme {
                     int deltaY = e.getY() - offsetY;
                     composite.updateContour();
 
+                    formeSelectionnee.setX(deltaX + formeSelectionnee.getX());
+                    formeSelectionnee.setY(deltaY + formeSelectionnee.getY());
+
                     for (AForme forme : composite.getFormes()) {
                         forme.setX(deltaX + forme.getX());
                         forme.setY(deltaY + forme.getY());
@@ -353,27 +422,35 @@ public class AWT implements IDrawForme {
 
                     canvas.repaint();
                 }
-                if (selectionActive) {
+                else if  (selectionActive) {
                     endX = e.getX();
                     endY = e.getY();
                     selectionRect.setBounds(Math.min(startX, endX), Math.min(startY, endY),
                             Math.abs(endX - startX), Math.abs(endY - startY));
                     canvas.repaint();
                 }
-                if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable() && gestionnaire.getFormes().contains(formeSelectionnee)) {
+                else if  (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable() && gestionnaire.getFormes().contains(formeSelectionnee)) {
                     // Drag and drop logic
-                    if (clone_forme == null) {
-                        try {
-                            clone_forme = (AForme) formeSelectionnee.clone();
-                            gestionnaire.ajouterForme(clone_forme);
-                        } catch (CloneNotSupportedException ex) {
-                            System.err.println("Clone not supported: " + ex.getMessage());
-                        }
-                    }
+                    boolean fromFormesBar = isInFormesBar(formeSelectionnee.getX(), formeSelectionnee.getY());
+
                     int newX = e.getX() - offsetX;
                     int newY = e.getY() - offsetY;
-                    clone_forme.setX(newX);
-                    clone_forme.setY(newY);
+
+                    if (fromFormesBar){ 
+                        if (clone_forme == null) {
+                            try {
+                                clone_forme = (AForme) formeSelectionnee.clone();
+                                gestionnaire.ajouterForme(clone_forme);
+                            } catch (CloneNotSupportedException ex) {
+                                System.err.println("Clone not supported: " + ex.getMessage());
+                            }
+                        }
+                        clone_forme.setX(newX);
+                        clone_forme.setY(newY);
+                    } else {
+                        formeSelectionnee.setX(newX);
+                        formeSelectionnee.setY(newY);
+                    }
 
                     canvas.repaint();
                 }
@@ -560,7 +637,7 @@ public class AWT implements IDrawForme {
     }
 
     boolean isInFormesBar(int x, int y) {
-        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= 0 && y <= UIDimension.HAUTEUR_FENETRE);
+        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= UIDimension.LARGEUR_MENU && y <= UIDimension.HAUTEUR_FENETRE - (2*UIDimension.LARGEUR_MENU));
     }
 
     boolean isInCanvas(int x, int y) {
