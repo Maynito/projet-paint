@@ -315,6 +315,7 @@ public class AWT implements IDrawForme {
                     int newY = e.getY() - offsetY;
                     clone_forme.setX(newX);
                     clone_forme.setY(newY);
+
                     canvas.repaint();
                 }
             }
