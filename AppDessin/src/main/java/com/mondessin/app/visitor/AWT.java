@@ -207,14 +207,14 @@ public class AWT implements IDrawForme {
                 // clique gauche
                 else if (e.getButton() == MouseEvent.BUTTON1) {
                     if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
-                        offsetX = e.getX() - formeSelectionnee.getX();
-                        offsetY = e.getY() - formeSelectionnee.getY();
-                    } else if (isCompositeForme(e.getX(), e.getY())) {
-                        // il faut traiter le composite
-                        System.out.println("CompositeForme : " + formeSelectionnee.getClass().getSimpleName());
-                        offsetX = e.getX();
-                        offsetY = e.getY();
-                        draggingComposite = true;
+                        if (formeSelectionnee instanceof CompositeForme) {
+                            offsetX = e.getX();
+                            offsetY = e.getY();
+                            draggingComposite = true;
+                        } else {
+                            offsetX = e.getX() - formeSelectionnee.getX();
+                            offsetY = e.getY() - formeSelectionnee.getY();
+                        }
                     } else {
                         formeSelectionnee = null;
                         startX = e.getX();
@@ -234,13 +234,16 @@ public class AWT implements IDrawForme {
                     formeSelectionnee = null;
                 }
                 if (selectionActive && !(formeSelectionnee instanceof CompositeForme)) {
-                    CompositeForme groupe = new CompositeForme(endX, endY, new ABehaviorForme(startX, startY, "#000000", false) {});
+                    CompositeForme groupe = new CompositeForme(endX, endY, new ABehaviorForme(startX, startY, "#000000", true) {});
                     
                     List<AForme> formesAajouter = new ArrayList<>();
 
                     for (AForme forme : gestionnaire.getFormes()) {
                         if (forme.getX() > selectionRect.x && forme.getX() < selectionRect.x + selectionRect.width &&
                             forme.getY() > selectionRect.y && forme.getY() < selectionRect.y + selectionRect.height) {
+                            if (forme instanceof CompositeForme) {
+                                break;
+                            }
                             System.out.println("Forme sélectionnée : " + forme.getClass().getSimpleName());
                             formesAajouter.add(forme);
                         } 
@@ -252,10 +255,8 @@ public class AWT implements IDrawForme {
                             gestionnaire.supprimerForme(forme);
                         }
                         gestionnaire.ajouterForme(groupe);
-                    } else {
-                        System.out.println("Aucune forme sélectionnée.");
                     }
-                    
+                    groupe.updateContour();
                     selectionActive = false;
                     canvas.repaint();
                     selectionRect = null;
@@ -319,6 +320,14 @@ public class AWT implements IDrawForme {
                     } catch (CloneNotSupportedException ex) {
                         System.err.println("Clone not supported: " + ex.getMessage());
                     }
+                    for (AForme forme : gestionnaire.getFormes()) {
+                        if (forme instanceof CompositeForme) {
+                            CompositeForme composite = (CompositeForme) forme;
+                            composite.updateContour();
+                        }
+                    }
+                    canvas.repaint();
+
                 }
                 
             }
@@ -329,14 +338,11 @@ public class AWT implements IDrawForme {
             @Override
             public void mouseDragged(MouseEvent e) {
                 // Logic for dragging and selecting shapes
-                if (draggingComposite) {
+                if (draggingComposite && formeSelectionnee instanceof CompositeForme) {
                     CompositeForme composite = (CompositeForme) formeSelectionnee;
                     int deltaX = e.getX() - offsetX;
                     int deltaY = e.getY() - offsetY;
-                    composite.setX(deltaX + composite.getX());
-                    composite.setY(deltaY + composite.getY());
-                    composite.setEndX(deltaX + composite.getEndX());
-                    composite.setEndY(deltaY + composite.getEndY());
+                    composite.updateContour();
 
                     for (AForme forme : composite.getFormes()) {
                         forme.setX(deltaX + forme.getX());
@@ -608,7 +614,6 @@ public class AWT implements IDrawForme {
     }
 
     public void setDefaultUI(){
-        // TODO : add constant for the size of the canvas
         gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_FENETRE, UIDimension.LARGEUR_MENU, new ABehaviorForme(0, 0, "#BBBBBB", false) {})); 
         gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_MENU, UIDimension.HAUTEUR_FENETRE - UIDimension.LARGEUR_MENU, 
             new ABehaviorForme(0, UIDimension.LARGEUR_MENU, "#BBBBBB", false) {})); 

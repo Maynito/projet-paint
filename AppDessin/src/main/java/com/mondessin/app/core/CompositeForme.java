@@ -73,12 +73,27 @@ public class CompositeForme extends AForme{
 
     @Override
     public void resizeToFit(int maxSize) {
-        // pas encore implémenté
+        int width = getEndX() - getX();
+        int height = getEndY() - getY();
+        int max = Math.max(width, height);
+
+        if (max > maxSize) {
+            double scale = (double) maxSize / max;
+            for(AForme forme : formes) {
+                forme.resizeToFit((int) (maxSize * scale));
+                int dx = forme.getX() - getX();
+                int dy = forme.getY() - getY();
+                forme.setX(getX() + (int)(dx * scale));
+                forme.setY(getY() + (int)(dy * scale));
+            }
+        }
     }
 
     @Override
     public void restoreOriginalSize() {
-        // pas encore implémenté
+        for (AForme forme : formes) {
+            forme.restoreOriginalSize();
+        }
     }
 
     @Override
@@ -112,6 +127,33 @@ public class CompositeForme extends AForme{
             forme.setX(forme.getX() + dx);
             forme.setY(forme.getY() + dy);
         }
+    }
+
+    public void updateContour() {
+        int minX = Integer.MAX_VALUE;
+        int minY = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE;
+        int maxY = Integer.MIN_VALUE;
+
+        for (AForme forme : formes) {
+            if (forme.getX() < minX) {
+                minX = forme.getX();
+            }
+            if (forme.getY() < minY) {
+                minY = forme.getY();
+            }
+            if (forme.getX() + forme.getLongueur() > maxX) {
+                maxX = forme.getX() + forme.getLongueur();
+            }
+            if (forme.getY() + forme.getLargeur() > maxY) {
+                maxY = forme.getY() + forme.getLargeur();
+            }
+        }
+
+        setX(minX);
+        setY(minY);
+        setEndX(maxX);
+        setEndY(maxY);
     }
 
 }

@@ -65,16 +65,15 @@ public class ClickVisitor implements IVisitor {
 
     @Override
     public void visiter(CompositeForme c) {
-        if (isInsideComposite(c.getX(), c.getY(), c.getEndX() , c.getEndY())) {
-            System.out.println("CompositeForme clicked");
-            ClickVisitor subVisitor = new ClickVisitor(mouseX, mouseY);
-            subVisitor.gererClick(c.getFormes());
-            if (subVisitor.getClickedForme() != null) {
-                clickedForme = subVisitor.getClickedForme();
-            } else {
-                clickedForme = c;
+        for (int i = c.getFormes().size() - 1; i >= 0; i--) {
+            AForme forme = c.getFormes().get(i);
+            forme.accept(this);
+            if (clickedForme != null) {
+                return;
             }
-            
+        }
+        if (isInsideComposite(c.getX(), c.getY(), c.getEndX(), c.getEndY())) {
+            clickedForme = c;
         }
     }
 
