@@ -10,7 +10,6 @@ public class ListenerDessin implements IObserver {
     private IDrawForme visiteur;
 
     public ListenerDessin(IDrawForme visiteur) {
-        System.err.println("ListenerDessin constructor called");
         this.visiteur = visiteur;
     }
 

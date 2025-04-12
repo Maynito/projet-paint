@@ -2,7 +2,6 @@ package com.mondessin.app.core;
 
 import com.mondessin.app.behavior.IBehaviorForme;
 
-import java.awt.*;
 import javax.swing.ImageIcon;
 import java.io.File;
 import java.io.IOException;

@@ -5,14 +5,10 @@ import com.mondessin.app.core.Cercle;
 import com.mondessin.app.core.SaveButton;
 import com.mondessin.app.core.LoadButton;
 import com.mondessin.app.core.RedoButton;
-import com.mondessin.app.core.SaveButton;
 import com.mondessin.app.core.TrashButton;
 import com.mondessin.app.core.UndoButton;
 import com.mondessin.app.core.CompositeForme;
 
-import java.awt.Composite;
-
-import com.mondessin.app.core.Abouton;
 
 public interface IVisitor {
     void visiter(Cercle c);

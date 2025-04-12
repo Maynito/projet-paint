@@ -2,7 +2,6 @@ package com.mondessin.app.core;
 
 import com.mondessin.app.behavior.IBehaviorForme;
 import com.mondessin.app.visitor.IVisitor;
-import java.awt.Graphics;
 
 public class TrashButton extends Abouton {
 

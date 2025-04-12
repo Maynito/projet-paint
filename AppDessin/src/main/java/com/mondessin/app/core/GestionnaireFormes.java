@@ -1,12 +1,8 @@
 package com.mondessin.app.core;
 
 import java.util.*;
-import com.mondessin.app.observer.ListenerDessin;
-import com.mondessin.app.observer.IObserver;
-import com.mondessin.app.visitor.IDrawForme;
-import com.mondessin.app.core.AForme;
+import com.mondessin.app.visitor.IVisitor;
 
-import java.awt.Canvas;
 
 
 public class GestionnaireFormes extends AObservable {
@@ -40,6 +36,13 @@ public class GestionnaireFormes extends AObservable {
             forme.setX(x);
             forme.setY(y);
             notifyObservers(forme);
+        }
+    }
+
+
+    public void accept(IVisitor visiteur) {
+        for (AForme forme : formes) {
+            forme.accept(visiteur);
         }
     }
 

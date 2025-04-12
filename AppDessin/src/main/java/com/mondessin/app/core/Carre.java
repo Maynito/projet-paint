@@ -3,7 +3,9 @@ package com.mondessin.app.core;
 import com.mondessin.app.behavior.IBehaviorForme;
 import com.mondessin.app.visitor.IVisitor;
 
+
 public class Carre extends AForme {
+
 
     private int longueur, largeur;
     private int originalLongueur, originalLargeur;

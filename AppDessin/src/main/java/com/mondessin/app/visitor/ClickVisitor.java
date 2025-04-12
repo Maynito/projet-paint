@@ -3,7 +3,6 @@ package com.mondessin.app.visitor;
 
 import java.util.List;
 
-import com.mondessin.app.behavior.IBehaviorForme;
 import com.mondessin.app.core.*;
 import com.mondessin.app.memento.UndoManager;
 
@@ -14,6 +13,7 @@ public class ClickVisitor implements IVisitor {
     private UndoManager undoManager;
 
     private AForme clickedForme;
+
 
     public ClickVisitor(int mouseX, int mouseY, UndoManager undoManager) {
         this.mouseX = mouseX;
@@ -38,7 +38,7 @@ public class ClickVisitor implements IVisitor {
     public void gererClick(List<AForme> formes) {
         clickedForme = null;
 
-        for (int i = formes.size() - 1; i >= 0; i--) {  // <- Parcours inversé
+        for (int i = formes.size() - 1; i >= 0; i--) { 
             AForme forme = formes.get(i);
             forme.accept(this);
             if (clickedForme != null) {
@@ -106,7 +106,7 @@ public class ClickVisitor implements IVisitor {
         if (isInside(u.getX(), u.getY(), u.getLongueur(), u.getLargeur())) {
             clickedForme = u;
             if (undoManager.canUndo()) {
-                undoManager.undo(); // Undo the last action
+                undoManager.undo();
             } else {
                 System.out.println("No actions to undo.");
             }
@@ -118,7 +118,7 @@ public class ClickVisitor implements IVisitor {
         if (isInside(r.getX(), r.getY(), r.getLongueur(), r.getLargeur())) {
             clickedForme = r;
             if (undoManager.canRedo()) {
-                undoManager.redo(); // Redo the last undone action
+                undoManager.redo(); 
             } else {
                 System.out.println("No actions to redo.");
             }

@@ -3,7 +3,9 @@ package com.mondessin.app.core;
 import com.mondessin.app.behavior.IBehaviorForme;
 import com.mondessin.app.visitor.IVisitor;
 
+
 public class Cercle extends AForme {
+
 
     private int rayon;
     private int originalRayon;

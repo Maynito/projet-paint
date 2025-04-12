@@ -1,17 +1,18 @@
 package com.mondessin.app.core;
 
-import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.w3c.dom.css.Rect;
 
 import com.mondessin.app.visitor.IVisitor;
 import com.mondessin.app.behavior.IBehaviorForme;
-import com.mondessin.app.behavior.CompositeBehavior;
 
-public class CompositeForme extends AForme{
+import java.io.Serializable;
+
+public class CompositeForme extends AForme implements Serializable {
     private List<AForme> formes = new ArrayList<>();
+
+    private static final long serialVersionUID = 1L;
 
     int endX, endY;
     int originalX, originalY, originalEndX, originalEndY;
@@ -56,35 +57,32 @@ public class CompositeForme extends AForme{
 
     @Override
     public int getLargeur() {
-        // pas encore implémenté
         return 0;
     }
 
     @Override
     public int getLongueur() {
-        // pas encore implémenté
         return 0;
     }
 
     @Override
     public int getRayon() {
-        // pas encore implémenté
         return 0;
     }
 
     @Override
     public void setLongueur(int longueur) {
-        // pas encore implémenté
+
     }
 
     @Override
     public void setLargeur(int largeur) {
-        // pas encore implémenté
+
     }
 
     @Override
     public void setRayon(int rayon) {
-        // pas encore implémenté
+
     }
 
     @Override

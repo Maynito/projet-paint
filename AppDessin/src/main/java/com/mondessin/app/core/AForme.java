@@ -1,12 +1,11 @@
 package com.mondessin.app.core;
 
 import com.mondessin.app.behavior.IBehaviorForme;
-import com.mondessin.app.visitor.IDrawForme;
 import com.mondessin.app.visitor.IVisitor;
 import com.mondessin.app.memento.Memento;
 
 
-public abstract class AForme extends AObservable implements IForme {
+public abstract class AForme extends AObservable {
     protected IBehaviorForme behavior;
     protected int x, y;
 

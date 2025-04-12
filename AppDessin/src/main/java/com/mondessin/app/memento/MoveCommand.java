@@ -9,41 +9,49 @@ public class MoveCommand implements Command{
     private final Memento memento;
     private final int newX, newY;
 
-    public MoveCommand(AForme forme, int newX, int newY, Memento memento) {
+    private int oldX, oldY;
+
+    private MementoComposite mementoComposite;
+
+    public MoveCommand(AForme forme, int newX, int newY, Memento memento, MementoComposite mementoComposite) {
         this.forme = forme;
         this.memento = memento;
         this.newX = newX;
         this.newY = newY;
+        this.mementoComposite = mementoComposite;
     }
 
     @Override
     public void execute() {
+        oldX = forme.getX(); 
+        oldY = forme.getY();
+    
         forme.setX(newX);
         forme.setY(newY);
+
+        System.err.println("x: " + forme.getX() + " y: " + forme.getY());
+    
         if (forme instanceof CompositeForme) {
-            System.out.println("CompositeForme detected, updating child positions.");
-            for (AForme child : ((CompositeForme) forme).getFormes()) {
-                int childX = child.getX() - forme.getX();
-                int childY = child.getY() - forme.getY();
-                child.setX(childX + newX);
-                child.setY(childY + newY);
+            CompositeForme composite = (CompositeForme) forme;
+    
+            for (AForme child : composite.getFormes()) {
+                int relativeX = child.getX() - oldX;
+                int relativeY = child.getY() - oldY;
+    
+                child.setX(newX + relativeX);
+                child.setY(newY + relativeY);
             }
-            ((CompositeForme)forme).updateContour();
+    
+            composite.updateContour();
         }
     }
 
     @Override
     public void undo() {
-        memento.restore(forme);
-        if (forme instanceof CompositeForme) {
-            for (AForme child : ((CompositeForme) forme).getFormes()) {
-                int childX = child.getX() - forme.getX();
-                int childY = child.getY() - forme.getY();
-                child.setX(childX + memento.getX());
-                child.setY(childY + memento.getY());
-            }
-            ((CompositeForme)forme).updateContour();
-            
+        if (mementoComposite != null) {
+            mementoComposite.restore(forme);
+        } else {
+            memento.restore(forme);
         }
     }
 

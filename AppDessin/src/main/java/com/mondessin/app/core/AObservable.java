@@ -3,7 +3,6 @@ package com.mondessin.app.core;
 import java.util.ArrayList;
 import java.util.List;
 import com.mondessin.app.observer.IObserver;
-import java.awt.Canvas;
 
 public abstract class AObservable extends AClonable {
 
