@@ -416,9 +416,7 @@ public class AWT implements IDrawForme {
                                     selectionActive = false;
                                     selectionRect = null;
                                     canvas.repaint();
-                                } else {
-                                    System.out.println("Plus de place dans la FormesBar !");
-                                }
+                                } 
                             } else if (isInCanvas(e.getX(), e.getY())) {
 
                                 int correctedX = e.getX() - offsetX;

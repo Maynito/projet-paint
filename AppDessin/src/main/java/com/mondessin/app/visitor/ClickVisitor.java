@@ -51,10 +51,6 @@ public class ClickVisitor implements IVisitor {
                 break;
             }
         }
-
-        if (clickedForme != null) {
-            System.out.println("Tu as cliqué sur : " + clickedForme.getClass().getSimpleName());
-        }
     }
 
 

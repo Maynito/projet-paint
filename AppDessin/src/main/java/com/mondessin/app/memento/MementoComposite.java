@@ -16,7 +16,6 @@ public class MementoComposite {
         this.childs = new HashMap<>();
         for (AForme child : children) {
             childs.put(child, child.saveToMemento());
-            System.err.println("pos avant: " + child.getX() + " " + child.getY());   
         }
     }
 
@@ -26,7 +25,6 @@ public class MementoComposite {
             AForme child = entry.getKey();
             Memento memento = entry.getValue();
             memento.restore(child);
-            System.err.println("pos apres: " + child.getX() + " " + child.getY());
         }
     }
 }

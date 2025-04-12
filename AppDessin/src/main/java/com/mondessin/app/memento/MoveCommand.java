@@ -28,8 +28,6 @@ public class MoveCommand implements Command{
     
         forme.setX(newX);
         forme.setY(newY);
-
-        System.err.println("x: " + forme.getX() + " y: " + forme.getY());
     
         if (forme instanceof CompositeForme) {
             CompositeForme composite = (CompositeForme) forme;

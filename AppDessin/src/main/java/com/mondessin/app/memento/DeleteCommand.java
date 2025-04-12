@@ -2,8 +2,6 @@ package com.mondessin.app.memento;
 
 import com.mondessin.app.core.AForme;
 import com.mondessin.app.core.GestionnaireFormes;
-import com.mondessin.app.core.Carre;
-import com.mondessin.app.core.Cercle;
 import com.mondessin.app.core.CompositeForme;
 
 public class DeleteCommand implements Command {
