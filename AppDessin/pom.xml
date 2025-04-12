@@ -18,7 +18,7 @@
   </dependencies>
 
   <build>
-      <finalName>AppDessin</finalName> <!-- Nom personnalisé pour le fichier JAR -->
+      <finalName>AppDessin</finalName> 
       <plugins>
           <plugin>
               <groupId>org.apache.maven.plugins</groupId>
@@ -30,7 +30,6 @@
               </configuration>
           </plugin>
 
-          <!-- Plugin pour créer un JAR exécutable -->
           <plugin>
               <groupId>org.apache.maven.plugins</groupId>
               <artifactId>maven-jar-plugin</artifactId>
@@ -38,24 +37,22 @@
               <configuration>
                   <archive>
                       <manifest>
-                          <mainClass>com.mondessin.app.App</mainClass> <!-- Classe principale -->
+                          <mainClass>com.mondessin.app.App</mainClass> 
                       </manifest>
                   </archive>
               </configuration>
           </plugin>
 
-          <!-- Plugin pour exécuter l'application -->
           <plugin>
               <groupId>org.codehaus.mojo</groupId>
               <artifactId>exec-maven-plugin</artifactId>
               <version>3.1.0</version>
               <configuration>
-                  <mainClass>com.mondessin.app.App</mainClass> <!-- Classe principale -->
+                  <mainClass>com.mondessin.app.App</mainClass> 
               </configuration>
           </plugin>
       </plugins>
 
-      <!-- Inclusion des ressources -->
       <resources>
           <resource>
               <directory>src/main/resources</directory>
