@@ -176,7 +176,10 @@ public class AWT implements IDrawForme {
 
                         MenuItem dissocier = new MenuItem("Degrouper");
 
+                        MenuItem changeColor = new MenuItem("Changer Couleur");
+
                         popupMenu.add(dissocier);
+                        popupMenu.add(changeColor);
 
                         canvas.add(popupMenu);
                         popupMenu.show(canvas, e.getX(), e.getY());
@@ -188,6 +191,27 @@ public class AWT implements IDrawForme {
                             }
                             gestionnaire.supprimerForme(composite);
                             canvas.repaint();
+                        });
+
+                        changeColor.addActionListener(event -> {
+                            PopupMenu colorMenu = new PopupMenu("Chose a color");
+                            String[] colors = {"Red", "Green", "Blue", "Yellow", "Black", "White"};
+
+                            for (String color : colors) {
+                                MenuItem colorItem = new MenuItem(color);
+                                colorItem.addActionListener(event2 -> {
+                                    String hexColor = colortoHex(color);
+                                    for (AForme forme : ((CompositeForme) formeSelectionnee).getFormes()) {
+                                        Memento memento = new Memento(forme.getX(), forme.getY(), forme.getLongueur(), forme.getLargeur(), forme.getBehavior().getColor(), forme.getRayon());
+                                        Command changeColorCommand = new ChangeColorCommand(forme, hexColor, memento);
+                                        undoManager.execute(changeColorCommand);
+                                        canvas.repaint();
+                                    }
+                                });
+                                colorMenu.add(colorItem);
+                            }
+                            canvas.add(colorMenu);
+                            colorMenu.show(canvas, e.getX(), e.getY());
                         });
 
                     }
