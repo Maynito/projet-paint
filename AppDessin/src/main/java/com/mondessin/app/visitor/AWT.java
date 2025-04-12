@@ -314,6 +314,12 @@ public class AWT implements IDrawForme {
                             if (isInCanvas(e.getX(), e.getY())) {
                                 composite.setX(e.getX() - offsetX);
                                 composite.setY(e.getY() - offsetY);
+                                for (AForme forme : composite.getFormes()) {
+                                    int deltaX = e.getX() - offsetX;
+                                    int deltaY = e.getY() - offsetY;
+                                    forme.setX(deltaX + forme.getX());
+                                    forme.setY(deltaY + forme.getY());
+                                }
                                 composite.restoreOriginalSize();
                                 canvas.repaint();
                             } else if (isInFormesBar(e.getX() , e.getY() )) {

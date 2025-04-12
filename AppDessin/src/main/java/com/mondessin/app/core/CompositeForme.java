@@ -83,47 +83,42 @@ public class CompositeForme extends AForme{
 
     @Override
     public void resizeToFit(int maxSize) {
-        this.originalX = this.x;
-        this.originalY = this.y;
-        this.originalEndX = this.endX;
-        this.originalEndY = this.endY;
+        this.originalX = x;
+        this.originalY = y;
+        this.originalEndX = endX;
+        this.originalEndY = endY;
     
-        int width = endX - x;
-        int height = endY - y;
+        int oldWidth = endX - x;
+        int oldHeight = endY - y;
     
-        double scale = 1.0;
-        if (Math.max(width, height) > maxSize) {
-            scale = (double) maxSize  / Math.max(width, height);
-        }
+        double scaleX = (double) 20 / oldWidth;
+        double scaleY = (double) 20 / oldHeight;
     
         for (AForme f : formes) {
-
-            f.setCompositeX(f.getX() - x);
-            f.setCompositeY(f.getY() - y);
-
+            // Sauver position relative
             int relativeX = f.getX() - x;
             int relativeY = f.getY() - y;
-
-            int newRelativeX = (int) (relativeX * scale);
-            int newRelativeY = (int) (relativeY * scale);
-
-            f.setX(x + newRelativeX);
-            f.setY(y + newRelativeY);
-
-            int newMaxSize = (int) (maxSize * scale);
-            f.resizeToFit(newMaxSize);
-        }
     
-        updateContour();
+            // Nouvelle position
+            int newX = x + (int) (relativeX * scaleX);
+            int newY = y + (int) (relativeY * scaleY);
+            f.setX(newX);
+            f.setY(newY);
+    
+            // Sauvegarder pour restore
+            f.setCompositeX(relativeX);
+            f.setCompositeY(relativeY);
+    
+            // Adapter les dimensions aussi
+            f.resizeToFit(Math.min((int)(20 * scaleX), (int)(20 * scaleY)));
+        }
+
+    
     }
 
 
     @Override
     public void restoreOriginalSize() {
-        this.x = originalX;
-        this.y = originalY;
-        this.endX = originalEndX;
-        this.endY = originalEndY;
 
         for (AForme f : formes) {
             f.restoreOriginalSize();
