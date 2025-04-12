@@ -5,17 +5,20 @@ import java.util.List;
 
 import com.mondessin.app.behavior.IBehaviorForme;
 import com.mondessin.app.core.*;
+import com.mondessin.app.memento.UndoManager;
 
 public class ClickVisitor implements IVisitor {
 
     private int mouseX;
     private int mouseY;
+    private UndoManager undoManager;
 
     private AForme clickedForme;
 
-    public ClickVisitor(int mouseX, int mouseY) {
+    public ClickVisitor(int mouseX, int mouseY, UndoManager undoManager) {
         this.mouseX = mouseX;
         this.mouseY = mouseY;
+        this.undoManager = undoManager;
     }
 
     private boolean isInside(int x, int y, int width, int height) {
@@ -102,6 +105,11 @@ public class ClickVisitor implements IVisitor {
     public void visiter(UndoButton u) {
         if (isInside(u.getX(), u.getY(), u.getLongueur(), u.getLargeur())) {
             clickedForme = u;
+            if (undoManager.canUndo()) {
+                undoManager.undo(); // Undo the last action
+            } else {
+                System.out.println("No actions to undo.");
+            }
         }
     }
 
@@ -109,6 +117,11 @@ public class ClickVisitor implements IVisitor {
     public void visiter(RedoButton r) {
         if (isInside(r.getX(), r.getY(), r.getLongueur(), r.getLargeur())) {
             clickedForme = r;
+            if (undoManager.canRedo()) {
+                undoManager.redo(); // Redo the last undone action
+            } else {
+                System.out.println("No actions to redo.");
+            }
         }
     }
 

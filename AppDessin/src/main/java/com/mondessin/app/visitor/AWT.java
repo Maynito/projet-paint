@@ -16,6 +16,13 @@ import com.mondessin.app.visitor.IVisitor;
 import com.mondessin.app.behavior.ABehaviorForme;
 import com.mondessin.app.visitor.ClickVisitor;
 import com.mondessin.app.visitor.UIDimension;
+import com.mondessin.app.memento.Memento;
+import com.mondessin.app.memento.MoveCommand;
+import com.mondessin.app.memento.Command;
+import com.mondessin.app.memento.UndoManager;
+import com.mondessin.app.memento.DeleteCommand;
+import com.mondessin.app.memento.ChangeColorCommand;
+import com.mondessin.app.memento.ChangeSize;
 
 import java.awt.*;
 
@@ -28,6 +35,7 @@ import java.awt.image.BufferedImage;
 import java.text.NumberFormat.Style;
 import java.util.List;
 import java.util.ArrayList;
+
 
 
 public class AWT implements IDrawForme {
@@ -45,6 +53,9 @@ public class AWT implements IDrawForme {
     private boolean draggingComposite = false;
     boolean fromFormesBar = false;
     private int startX, startY, endX, endY;
+    private Memento memento = null;
+
+    private UndoManager undoManager = new UndoManager();
 
     public AWT(GestionnaireFormes gestionnaire) {
         this.gestionnaire = gestionnaire;
@@ -116,9 +127,10 @@ public class AWT implements IDrawForme {
 
             @Override
             public void mousePressed(MouseEvent e) {
-                ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY());
+                ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY(), undoManager);
                 clickVisitor.gererClick(gestionnaire.getFormes());
                 formeSelectionnee = clickVisitor.getClickedForme();
+
 
                 // clique droit
                 if (e.getButton() == MouseEvent.BUTTON3) {
@@ -201,7 +213,8 @@ public class AWT implements IDrawForme {
                             MenuItem colorItem = new MenuItem(color);
                             colorItem.addActionListener(event -> {
                                     String hexColor = colortoHex(color);
-                                    formeSelectionnee.getBehavior().setColor(hexColor);
+                                    Command changeColorCommand = new ChangeColorCommand(formeSelectionnee, hexColor);
+                                    undoManager.execute(changeColorCommand);
                                     canvas.repaint();
                                 
                             });
@@ -237,8 +250,8 @@ public class AWT implements IDrawForme {
                                     try {
                                         int longueur = Integer.parseInt(field_longueur.getText());
                                         int largeur = Integer.parseInt(field_largeur.getText());
-                                        formeSelectionnee.setLongueur(longueur);
-                                        formeSelectionnee.setLargeur(largeur);
+                                        Command changeSizeCommand = new ChangeSize(formeSelectionnee, largeur, longueur, 0);
+                                        undoManager.execute(changeSizeCommand);
                                         canvas.repaint();
                                         sizeFrame.dispose();
                                     } catch (NumberFormatException ex) {
@@ -255,7 +268,8 @@ public class AWT implements IDrawForme {
                                 applyButton.addActionListener(e2 -> {
                                     try {
                                         int radius = Integer.parseInt(field_longueur.getText());
-                                        formeSelectionnee.setRayon(radius);
+                                        Command changeSizeCommand = new ChangeSize(formeSelectionnee, 0, 0, radius);
+                                        undoManager.execute(changeSizeCommand);
                                         canvas.repaint();
                                         sizeFrame.dispose();
                                     } catch (NumberFormatException ex) {
@@ -275,14 +289,19 @@ public class AWT implements IDrawForme {
                     if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                         origianlXForme = formeSelectionnee.getX();
                         origianlYForme = formeSelectionnee.getY();
+
+                        memento = new Memento(origianlXForme, origianlYForme, formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
+
+                        offsetX = e.getX() - formeSelectionnee.getX();
+                        offsetY = e.getY() - formeSelectionnee.getY();
+
                         if (isInFormesBar(e.getX(), e.getY())){
                             fromFormesBar = true;
                         }
+
                         if (formeSelectionnee instanceof CompositeForme) {
                             draggingComposite = true;
                         } 
-                        offsetX = e.getX() - formeSelectionnee.getX();
-                        offsetY = e.getY() - formeSelectionnee.getY();
                         
                     } else if (!formeSelectionnee.getBehavior().isClonable() && isInCanvas(e.getX(), e.getY())) {
                         formeSelectionnee = null;
@@ -291,6 +310,7 @@ public class AWT implements IDrawForme {
                         selectionActive = true;
                         selectionRect = new Rectangle(startX, startY, 0, 0);
                     }
+                    canvas.repaint();
                 }
             }
 
@@ -303,6 +323,7 @@ public class AWT implements IDrawForme {
                         int newX = e.getX() - offsetX;
                         int newY = e.getY() - offsetY;
 
+                    
                 
                         boolean fromCanvas = isInCanvas(origianlXForme, origianlYForme);
                         boolean toCanvas = isInCanvas(newX, newY);
@@ -314,7 +335,6 @@ public class AWT implements IDrawForme {
                             
                             if (fromFormesBar && draggingComposite) {
                                 if(isInTrash(e.getX(), e.getY())){
-                                    System.out.println("Forme supprimée !");
                                     gestionnaire.supprimerForme(clone_forme);
                                     gestionnaire.supprimerForme(composite);
                                     formeSelectionnee = null;
@@ -340,14 +360,13 @@ public class AWT implements IDrawForme {
                                         int relativeX = forme.getX() - composite.getX();
                                         int relativeY = forme.getY() - composite.getY();
                             
-                                        forme.setX(slot.x + relativeX);
-                                        forme.setY(slot.y + relativeY);
+                                        Command movCommand  = new MoveCommand(forme, slot.x + relativeX, slot.y + relativeY, memento);
+                                        undoManager.execute(movCommand);
                                     }
                                     gestionnaire.ajouterForme(composite);
                                     canvas.repaint();
                                 }
                                 if (isInTrash(e.getX(), e.getY())) {
-                                    System.out.println("Forme supprimée v2 !");
                                     gestionnaire.supprimerForme(composite);
                                     selectionActive = false;
                                     selectionRect = null;
@@ -364,21 +383,26 @@ public class AWT implements IDrawForme {
 
                         gestionnaire.supprimerForme(clone_forme);
                         clone_forme = null;
+
+
                         
                         // Shapes in FormesBar to Canvas
                         if ((fromFormesBar && toCanvas)) {
                             AForme clone = (AForme) formeSelectionnee.clone();
-                            clone.setX(newX);
-                            clone.setY(newY);
+                    
+                            Command movCommand  = new MoveCommand(clone, newX, newY, memento);
+                            undoManager.execute(movCommand);
+
                             clone.restoreOriginalSize();
                             gestionnaire.ajouterForme(clone);
                             canvas.repaint();
                             fromFormesBar = false;
 
                         // Shapes in Canvas to Canvas
-                        } else if (fromCanvas && toCanvas) {                    
-                            formeSelectionnee.setX(newX);
-                            formeSelectionnee.setY(newY);
+                        } else if (fromCanvas && toCanvas) {      
+                            Command movCommand  = new MoveCommand(formeSelectionnee, newX, newY, memento);
+                            undoManager.execute(movCommand);    
+                                      
                             canvas.repaint();
 
                         // Shapes in Canvas to FormesBar
@@ -386,14 +410,16 @@ public class AWT implements IDrawForme {
                             Point slot = getNextFormesBarSlot(gestionnaire.getFormes());
                             if (slot != null) {
                                 if (inTrash) {
-                                    gestionnaire.supprimerForme(formeSelectionnee);
+                                    Memento memento_sup = new Memento(origianlXForme,origianlYForme, formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
+                                    Command deleteCommand = new DeleteCommand(formeSelectionnee, gestionnaire, memento_sup);
+                                    undoManager.execute(deleteCommand);
                                     formeSelectionnee = null;
                                     selectionActive = false;
                                     selectionRect = null;
                                 } else {
                                     formeSelectionnee.resizeToFit(20);
-                                    formeSelectionnee.setX(slot.x);
-                                    formeSelectionnee.setY(slot.y);
+                                    Command movCommand  = new MoveCommand(formeSelectionnee, slot.x, slot.y, memento);
+                                    undoManager.execute(movCommand);
                                 }
                                 canvas.repaint();
                             } else {
@@ -403,7 +429,9 @@ public class AWT implements IDrawForme {
                         // Shapes in FormesBar to Trash
                         } else if (fromFormesBar && toFormesBar) {
                             if (inTrash) {
-                                gestionnaire.supprimerForme(formeSelectionnee);
+                                Memento memento_sup = new Memento(origianlXForme, origianlYForme, formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
+                                Command deleteCommand = new DeleteCommand(clone_forme, gestionnaire, memento_sup);
+                                undoManager.execute(deleteCommand);
                                 canvas.repaint();
                             }    
                         }

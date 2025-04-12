@@ -67,6 +67,12 @@ public class CompositeForme extends AForme{
     }
 
     @Override
+    public int getRayon() {
+        // pas encore implémenté
+        return 0;
+    }
+
+    @Override
     public void setLongueur(int longueur) {
         // pas encore implémenté
     }

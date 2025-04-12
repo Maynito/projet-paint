@@ -31,4 +31,8 @@ public class UndoButton extends Abouton {
         return super.getLongueur();
     }
 
+    @Override
+    public int getRayon() {
+        return 0; // Not applicable for UndoButton
+    }
 }

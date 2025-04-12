@@ -3,6 +3,7 @@ package com.mondessin.app.core;
 import com.mondessin.app.behavior.IBehaviorForme;
 import com.mondessin.app.visitor.IDrawForme;
 import com.mondessin.app.visitor.IVisitor;
+import com.mondessin.app.memento.Memento;
 
 
 public abstract class AForme extends AObservable implements IForme {
@@ -15,6 +16,10 @@ public abstract class AForme extends AObservable implements IForme {
         this.behavior = behavior;
         this.x = behavior.getX();
         this.y = behavior.getY();
+    }
+
+    public Memento saveToMemento() {
+        return new Memento(x, y, getLongueur(), getLargeur(), behavior.getColor(), getRayon());
     }
 
     public abstract void accept(IVisitor visitor);
@@ -42,6 +47,8 @@ public abstract class AForme extends AObservable implements IForme {
     public abstract int getLongueur();
 
     public abstract int getLargeur();
+
+    public abstract int getRayon();
 
     public abstract void setLongueur(int longueur);
 
