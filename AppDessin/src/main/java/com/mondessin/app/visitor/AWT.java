@@ -18,6 +18,7 @@ import com.mondessin.app.visitor.ClickVisitor;
 import com.mondessin.app.visitor.UIDimension;
 import com.mondessin.app.memento.Memento;
 import com.mondessin.app.memento.MoveCommand;
+import com.mondessin.app.memento.ResizeCommand;
 import com.mondessin.app.memento.Command;
 import com.mondessin.app.memento.UndoManager;
 import com.mondessin.app.memento.DeleteCommand;
@@ -212,9 +213,13 @@ public class AWT implements IDrawForme {
                         for (String color : colors) {
                             MenuItem colorItem = new MenuItem(color);
                             colorItem.addActionListener(event -> {
+
                                     String hexColor = colortoHex(color);
-                                    Command changeColorCommand = new ChangeColorCommand(formeSelectionnee, hexColor);
+
+                                    Memento memento = new Memento(formeSelectionnee.getX(), formeSelectionnee.getY(), formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
+                                    Command changeColorCommand = new ChangeColorCommand(formeSelectionnee, hexColor, memento);
                                     undoManager.execute(changeColorCommand);
+
                                     canvas.repaint();
                                 
                             });
@@ -250,8 +255,11 @@ public class AWT implements IDrawForme {
                                     try {
                                         int longueur = Integer.parseInt(field_longueur.getText());
                                         int largeur = Integer.parseInt(field_largeur.getText());
-                                        Command changeSizeCommand = new ChangeSize(formeSelectionnee, largeur, longueur, 0);
+
+                                        Memento memento = new Memento(formeSelectionnee.getX(), formeSelectionnee.getY(), formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
+                                        Command changeSizeCommand = new ChangeSize(formeSelectionnee, largeur, longueur, 0, memento);
                                         undoManager.execute(changeSizeCommand);
+
                                         canvas.repaint();
                                         sizeFrame.dispose();
                                     } catch (NumberFormatException ex) {
@@ -268,8 +276,11 @@ public class AWT implements IDrawForme {
                                 applyButton.addActionListener(e2 -> {
                                     try {
                                         int radius = Integer.parseInt(field_longueur.getText());
-                                        Command changeSizeCommand = new ChangeSize(formeSelectionnee, 0, 0, radius);
+
+                                        Memento memento = new Memento(formeSelectionnee.getX(), formeSelectionnee.getY(), formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
+                                        Command changeSizeCommand = new ChangeSize(formeSelectionnee, 0, 0, radius, memento);
                                         undoManager.execute(changeSizeCommand);
+
                                         canvas.repaint();
                                         sizeFrame.dispose();
                                     } catch (NumberFormatException ex) {
@@ -417,9 +428,12 @@ public class AWT implements IDrawForme {
                                     selectionActive = false;
                                     selectionRect = null;
                                 } else {
-                                    formeSelectionnee.resizeToFit(20);
                                     Command movCommand  = new MoveCommand(formeSelectionnee, slot.x, slot.y, memento);
                                     undoManager.execute(movCommand);
+
+                                    Memento memento_sup = new Memento(origianlXForme, origianlYForme, formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
+                                    Command resizeCommand = new ResizeCommand(formeSelectionnee, 20, memento_sup);
+                                    undoManager.execute(resizeCommand);
                                 }
                                 canvas.repaint();
                             } else {
@@ -430,7 +444,7 @@ public class AWT implements IDrawForme {
                         } else if (fromFormesBar && toFormesBar) {
                             if (inTrash) {
                                 Memento memento_sup = new Memento(origianlXForme, origianlYForme, formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
-                                Command deleteCommand = new DeleteCommand(clone_forme, gestionnaire, memento_sup);
+                                Command deleteCommand = new DeleteCommand(formeSelectionnee, gestionnaire, memento_sup);
                                 undoManager.execute(deleteCommand);
                                 canvas.repaint();
                             }    

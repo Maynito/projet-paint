@@ -6,11 +6,13 @@ public class ChangeColorCommand implements Command {
 
     private final AForme forme;
     private final String newColor, oldColor;
+    private final Memento memento;
 
-    public ChangeColorCommand(AForme forme, String color) {
+    public ChangeColorCommand(AForme forme, String color, Memento memento) {
         this.forme = forme;
         this.oldColor = forme.getBehavior().getColor();
         this.newColor = color;
+        this.memento = memento;
     }
 
     @Override
@@ -20,7 +22,7 @@ public class ChangeColorCommand implements Command {
 
     @Override
     public void undo() {
-        forme.getBehavior().setColor(oldColor);
+        memento.restore(forme);
     }
 
     @Override

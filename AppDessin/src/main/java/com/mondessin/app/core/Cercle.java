@@ -80,7 +80,6 @@ public class Cercle extends AForme {
     public void restoreOriginalSize() {
         rayon = originalRayon;
     }
-    
 
 
 }
