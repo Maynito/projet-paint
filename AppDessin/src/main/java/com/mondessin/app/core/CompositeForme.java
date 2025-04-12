@@ -106,8 +106,10 @@ public class CompositeForme extends AForme{
             f.setCompositeX(relativeX);
             f.setCompositeY(relativeY);
     
-            f.resizeToFit(Math.min((int)(60 * scaleX), (int)(60 * scaleY)));
+            f.resizeToFit(Math.min((int)(40 * scaleX), (int)(40 * scaleY)));
         }
+
+        updateContour();
 
     
     }
@@ -121,6 +123,11 @@ public class CompositeForme extends AForme{
             f.setX(f.getX() + f.getCompositeX());
             f.setY(f.getY() + f.getCompositeY());
         }
+
+        x = originalX;
+        y = originalY;
+        endX = originalEndX;
+        endY = originalEndY;
 
         updateContour();
     }
@@ -184,5 +191,6 @@ public class CompositeForme extends AForme{
         setEndX(maxX);
         setEndY(maxY);
     }
+
 
 }
