@@ -5,7 +5,6 @@ import java.awt.FileDialog;
 import java.awt.Frame;
 import java.io.IOException;
 import java.util.List;
-import com.mondessin.app.visitor.SaveLoad;
 
 import com.mondessin.app.core.*;
 import com.mondessin.app.memento.UndoManager;

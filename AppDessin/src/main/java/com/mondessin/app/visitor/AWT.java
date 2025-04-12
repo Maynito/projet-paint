@@ -369,10 +369,11 @@ public class AWT implements IDrawForme {
 
                             if (fromFormesBar) {
                                 if(isInTrash(e.getX(), e.getY())){
+                                    
+                                    Memento delete_Memento = new Memento(composite.getX(), composite.getY(), composite.getLongueur(), composite.getLargeur(), composite.getBehavior().getColor(), composite.getRayon());
                                     gestionnaire.supprimerForme(clone_forme);
 
-                                    Memento delete_Memento = new Memento(origianlXForme, origianlYForme, composite.getLongueur(), composite.getLargeur(), composite.getBehavior().getColor(), composite.getRayon());
-                                    Command deleteCommand = new DeleteCommand(composite, gestionnaire, delete_Memento);
+                                    Command deleteCommand = new DeleteCommand(composite, gestionnaire, delete_Memento, mementoComposite);
                                     undoManager.execute(deleteCommand);
 
                                     formeSelectionnee = null;
@@ -408,7 +409,10 @@ public class AWT implements IDrawForme {
                                     canvas.repaint();
                                 }
                                 if (isInTrash(e.getX(), e.getY())) {
-                                    gestionnaire.supprimerForme(composite);
+                                    Memento delete_Memento = new Memento(composite.getX(), composite.getY(), composite.getLongueur(), composite.getLargeur(), composite.getBehavior().getColor(), composite.getRayon());
+
+                                    Command deleteCommand = new DeleteCommand(composite, gestionnaire, delete_Memento, mementoComposite);
+                                    undoManager.execute(deleteCommand);
                                     selectionActive = false;
                                     selectionRect = null;
                                     canvas.repaint();
@@ -463,7 +467,7 @@ public class AWT implements IDrawForme {
                             if (slot != null) {
                                 if (inTrash) {
                                     Memento memento_sup = new Memento(origianlXForme,origianlYForme, formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
-                                    Command deleteCommand = new DeleteCommand(formeSelectionnee, gestionnaire, memento_sup);
+                                    Command deleteCommand = new DeleteCommand(formeSelectionnee, gestionnaire, memento_sup, null);
                                     undoManager.execute(deleteCommand);
                                     formeSelectionnee = null;
                                     selectionActive = false;
@@ -485,7 +489,7 @@ public class AWT implements IDrawForme {
                         } else if (fromFormesBar && toFormesBar) {
                             if (inTrash) {
                                 Memento memento_sup = new Memento(origianlXForme, origianlYForme, formeSelectionnee.getLongueur(), formeSelectionnee.getLargeur(), formeSelectionnee.getBehavior().getColor(), formeSelectionnee.getRayon());
-                                Command deleteCommand = new DeleteCommand(formeSelectionnee, gestionnaire, memento_sup);
+                                Command deleteCommand = new DeleteCommand(formeSelectionnee, gestionnaire, memento_sup, null);
                                 undoManager.execute(deleteCommand);
                                 canvas.repaint();
                             }    
