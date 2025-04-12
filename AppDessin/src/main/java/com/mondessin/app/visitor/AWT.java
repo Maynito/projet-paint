@@ -35,6 +35,7 @@ public class AWT implements IDrawForme {
     private GestionnaireFormes gestionnaire;
     private Canvas canvas;
     private AForme formeSelectionnee;
+    private int origianlXForme, origianlYForme;
     private int offsetX, offsetY;
     private AForme clone_forme;
 
@@ -271,6 +272,8 @@ public class AWT implements IDrawForme {
                 // clique gauche
                 else if (e.getButton() == MouseEvent.BUTTON1) {
                     if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
+                        origianlXForme = formeSelectionnee.getX();
+                        origianlYForme = formeSelectionnee.getY();
                         if (isInFormesBar(e.getX(), e.getY())){
                             fromFormesBar = true;
                         }
@@ -304,7 +307,7 @@ public class AWT implements IDrawForme {
                         int newY = e.getY() - offsetY;
 
                 
-                        boolean fromCanvas = isInCanvas(formeSelectionnee.getX(), formeSelectionnee.getY());
+                        boolean fromCanvas = isInCanvas(origianlXForme, origianlYForme);
                         boolean toCanvas = isInCanvas(newX, newY);
                         boolean toFormesBar = isInFormesBar(newX, newY);
                         boolean inTrash = isInTrash(newX, newY);
@@ -314,12 +317,6 @@ public class AWT implements IDrawForme {
                             if (isInCanvas(e.getX(), e.getY())) {
                                 composite.setX(e.getX() - offsetX);
                                 composite.setY(e.getY() - offsetY);
-                                for (AForme forme : composite.getFormes()) {
-                                    int deltaX = e.getX() - offsetX;
-                                    int deltaY = e.getY() - offsetY;
-                                    forme.setX(deltaX + forme.getX());
-                                    forme.setY(deltaY + forme.getY());
-                                }
                                 composite.restoreOriginalSize();
                                 canvas.repaint();
                             } else if (isInFormesBar(e.getX() , e.getY() )) {
@@ -356,6 +353,7 @@ public class AWT implements IDrawForme {
                             clone.restoreOriginalSize();
                             gestionnaire.ajouterForme(clone);
                             canvas.repaint();
+                            fromFormesBar = false;
 
                         // Shapes in Canvas to Canvas
                         } else if (fromCanvas && toCanvas) {

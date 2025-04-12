@@ -95,22 +95,18 @@ public class CompositeForme extends AForme{
         double scaleY = (double) 20 / oldHeight;
     
         for (AForme f : formes) {
-            // Sauver position relative
             int relativeX = f.getX() - x;
             int relativeY = f.getY() - y;
     
-            // Nouvelle position
             int newX = x + (int) (relativeX * scaleX);
             int newY = y + (int) (relativeY * scaleY);
             f.setX(newX);
             f.setY(newY);
     
-            // Sauvegarder pour restore
             f.setCompositeX(relativeX);
             f.setCompositeY(relativeY);
     
-            // Adapter les dimensions aussi
-            f.resizeToFit(Math.min((int)(20 * scaleX), (int)(20 * scaleY)));
+            f.resizeToFit(Math.min((int)(60 * scaleX), (int)(60 * scaleY)));
         }
 
     
