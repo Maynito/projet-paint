@@ -35,24 +35,24 @@ import java.util.ArrayList;
 
 public class AWT implements IDrawForme {
 
-    private Graphics g;
+    private transient Graphics g;
     private GestionnaireFormes gestionnaire;
-    private Canvas canvas;
-    private AForme formeSelectionnee;
+    private transient Canvas canvas;
+    private transient AForme formeSelectionnee;
     private int origianlXForme, origianlYForme;
     private int offsetX, offsetY;
-    private AForme clone_forme;
+    private transient AForme clone_forme;
 
-    private Rectangle selectionRect;
+    private transient Rectangle selectionRect;
     private boolean selectionActive = false;
     private boolean draggingComposite = false;
     boolean fromFormesBar = false;
     private int startX, startY, endX, endY;
 
-    private Memento memento = null;
-    private MementoComposite mementoComposite = null;
+    private transient Memento memento = null;
+    private transient MementoComposite mementoComposite = null;
 
-    private UndoManager undoManager = new UndoManager();
+    private transient UndoManager undoManager = new UndoManager();
 
     public AWT(GestionnaireFormes gestionnaire) {
         this.gestionnaire = gestionnaire;
@@ -124,7 +124,7 @@ public class AWT implements IDrawForme {
 
             @Override
             public void mousePressed(MouseEvent e) {
-                ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY(), undoManager);
+                ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY(), undoManager, gestionnaire);
                 clickVisitor.gererClick(gestionnaire.getFormes());
                 formeSelectionnee = clickVisitor.getClickedForme();
 

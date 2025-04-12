@@ -6,6 +6,7 @@ import com.mondessin.app.visitor.IVisitor;
 
 public class Carre extends AForme {
 
+    private static final long serialVersionUID = 1L;
 
     private int longueur, largeur;
     private int originalLongueur, originalLargeur;

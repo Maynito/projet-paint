@@ -1,7 +1,11 @@
 package com.mondessin.app.visitor;
 
 
+import java.awt.FileDialog;
+import java.awt.Frame;
+import java.io.IOException;
 import java.util.List;
+import com.mondessin.app.visitor.SaveLoad;
 
 import com.mondessin.app.core.*;
 import com.mondessin.app.memento.UndoManager;
@@ -14,11 +18,14 @@ public class ClickVisitor implements IVisitor {
 
     private AForme clickedForme;
 
+    private GestionnaireFormes gestionnaire;
 
-    public ClickVisitor(int mouseX, int mouseY, UndoManager undoManager) {
+
+    public ClickVisitor(int mouseX, int mouseY, UndoManager undoManager, GestionnaireFormes gestionnaire) {
         this.mouseX = mouseX;
         this.mouseY = mouseY;
         this.undoManager = undoManager;
+        this.gestionnaire = gestionnaire;
     }
 
     private boolean isInside(int x, int y, int width, int height) {
@@ -84,6 +91,22 @@ public class ClickVisitor implements IVisitor {
     public void visiter(LoadButton l) {
         if (isInside(l.getX(), l.getY(), l.getLongueur(), l.getLargeur())) {
             clickedForme = l;
+            FileDialog fileDialog = new FileDialog((Frame) null, "Charger un fichier", FileDialog.LOAD);
+            fileDialog.setVisible(true);
+        
+            String directory = fileDialog.getDirectory();
+            String fileName = fileDialog.getFile();
+        
+            if (directory != null && fileName != null) {
+                String filePath = directory + fileName;
+                try {
+                    SaveLoad.loadFromFileBinary(gestionnaire, filePath);
+                    System.out.println("Document chargé avec succès depuis : " + filePath);
+                } catch (IOException | ClassNotFoundException e) {
+                    System.err.println("Erreur lors du chargement des formes : " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
         }
     }
 
@@ -91,7 +114,25 @@ public class ClickVisitor implements IVisitor {
     public void visiter(SaveButton s) {
         if (isInside(s.getX(), s.getY(), s.getLongueur(), s.getLargeur())) {
             clickedForme = s;
+            FileDialog fileDialog = new FileDialog((Frame) null, "Sauvegarder le fichier", FileDialog.SAVE);
+            fileDialog.setFile("document.dessin");
+            fileDialog.setVisible(true);
+
+            String directory = fileDialog.getDirectory();
+            String fileName = fileDialog.getFile();
+
+            if (directory != null && fileName != null) {
+                String filePath = directory + fileName;
+                try {
+                    SaveLoad.saveToFileBinary(gestionnaire, filePath);
+                    System.out.println("Document sauvegardé avec succès dans : " + filePath);
+                } catch (IOException e) {
+                    System.err.println("Erreur lors de la sauvegarde du fichier : " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
         }
+        
     }
 
     @Override 

@@ -6,6 +6,7 @@ import com.mondessin.app.visitor.IVisitor;
 
 public class Cercle extends AForme {
 
+    private static final long serialVersionUID = 1L;
 
     private int rayon;
     private int originalRayon;

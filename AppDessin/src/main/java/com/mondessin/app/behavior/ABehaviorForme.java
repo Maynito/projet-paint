@@ -1,7 +1,11 @@
 package com.mondessin.app.behavior;
 
-public class ABehaviorForme implements IBehaviorForme, Cloneable {
+import java.io.Serializable;
+
+public class ABehaviorForme implements IBehaviorForme, Cloneable, Serializable {
     
+    private static final long serialVersionUID = 1L;
+
     protected int x, y;
 
     protected boolean clonable;

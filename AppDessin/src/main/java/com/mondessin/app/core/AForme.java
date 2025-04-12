@@ -1,11 +1,16 @@
 package com.mondessin.app.core;
 
+import java.io.Serializable;
+
 import com.mondessin.app.behavior.IBehaviorForme;
 import com.mondessin.app.visitor.IVisitor;
 import com.mondessin.app.memento.Memento;
 
 
-public abstract class AForme extends AObservable {
+public abstract class AForme extends AObservable implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     protected IBehaviorForme behavior;
     protected int x, y;
 

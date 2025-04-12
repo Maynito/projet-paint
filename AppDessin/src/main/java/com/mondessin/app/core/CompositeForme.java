@@ -7,12 +7,12 @@ import java.util.List;
 import com.mondessin.app.visitor.IVisitor;
 import com.mondessin.app.behavior.IBehaviorForme;
 
-import java.io.Serializable;
 
-public class CompositeForme extends AForme implements Serializable {
-    private List<AForme> formes = new ArrayList<>();
+public class CompositeForme extends AForme  {
 
     private static final long serialVersionUID = 1L;
+
+    private List<AForme> formes = new ArrayList<>();
 
     int endX, endY;
     int originalX, originalY, originalEndX, originalEndY;
