@@ -48,5 +48,5 @@ public abstract class CompositeBehavior implements IBehaviorForme, Cloneable {
     public void setClonable(boolean clonable) {
         this.clonable = clonable;
     }
-    
+
 }

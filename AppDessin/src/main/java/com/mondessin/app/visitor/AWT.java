@@ -41,6 +41,7 @@ public class AWT implements IDrawForme {
     private Rectangle selectionRect;
     private boolean selectionActive = false;
     private boolean draggingComposite = false;
+    boolean fromFormesBar = false;
     private int startX, startY, endX, endY;
 
     public AWT(GestionnaireFormes gestionnaire) {
@@ -182,8 +183,8 @@ public class AWT implements IDrawForme {
 
                     else if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                         PopupMenu popupMenu = new PopupMenu();
-                        MenuItem changeColor = new MenuItem("Change Color");
-                        MenuItem changeSize = new MenuItem("Change Size");
+                        MenuItem changeColor = new MenuItem("Changer Couleur");
+                        MenuItem changeSize = new MenuItem("Changer Taille");
 
                         popupMenu.add(changeColor);
                         popupMenu.add(changeSize);
@@ -211,29 +212,29 @@ public class AWT implements IDrawForme {
                         });
 
                         changeSize.addActionListener(event -> {
-                            Frame sizeFrame = new Frame("Edit Size");
+                            Frame sizeFrame = new Frame("Editer la taille de la forme");
                             sizeFrame.setLayout(new FlowLayout());
                             sizeFrame.setSize(250, 150);
                         
                             // Exemples de composants partagés
-                            Label label1 = new Label();
-                            TextField field1 = new TextField(10);
+                            Label label_longueur = new Label("Largeur : ");
+                            TextField field_longueur = new TextField(10);
                         
-                            Label label2 = new Label();
-                            TextField field2 = new TextField(10);
+                            Label label_largeur = new Label("Longueur : ");
+                            TextField field_largeur = new TextField(10);
                         
-                            Button applyButton = new Button("Apply");
+                            Button applyButton = new Button("Appliquer");
                         
                             if (formeSelectionnee instanceof Carre) {                                
-                                sizeFrame.add(label1);
-                                sizeFrame.add(field1);
-                                sizeFrame.add(label2);
-                                sizeFrame.add(field2);
+                                sizeFrame.add(label_largeur);
+                                sizeFrame.add(field_largeur);
+                                sizeFrame.add(label_longueur);
+                                sizeFrame.add(field_longueur);
                         
                                 applyButton.addActionListener(e2 -> {
                                     try {
-                                        int longueur = Integer.parseInt(field1.getText());
-                                        int largeur = Integer.parseInt(field2.getText());
+                                        int longueur = Integer.parseInt(field_longueur.getText());
+                                        int largeur = Integer.parseInt(field_largeur.getText());
                                         formeSelectionnee.setLongueur(longueur);
                                         formeSelectionnee.setLargeur(largeur);
                                         canvas.repaint();
@@ -245,12 +246,13 @@ public class AWT implements IDrawForme {
                         
                             } else if (formeSelectionnee instanceof Cercle) {
                         
-                                sizeFrame.add(label1);
-                                sizeFrame.add(field1);
+                                label_longueur.setText("Rayon : ");
+                                sizeFrame.add(label_longueur);
+                                sizeFrame.add(field_longueur);
                         
                                 applyButton.addActionListener(e2 -> {
                                     try {
-                                        int radius = Integer.parseInt(field1.getText());
+                                        int radius = Integer.parseInt(field_longueur.getText());
                                         formeSelectionnee.setRayon(radius);
                                         canvas.repaint();
                                         sizeFrame.dispose();
@@ -269,6 +271,9 @@ public class AWT implements IDrawForme {
                 // clique gauche
                 else if (e.getButton() == MouseEvent.BUTTON1) {
                     if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
+                        if (isInFormesBar(e.getX(), e.getY())){
+                            fromFormesBar = true;
+                        }
                         if (formeSelectionnee instanceof CompositeForme) {
                             offsetX = e.getX();
                             offsetY = e.getY();
@@ -277,7 +282,7 @@ public class AWT implements IDrawForme {
                             offsetX = e.getX() - formeSelectionnee.getX();
                             offsetY = e.getY() - formeSelectionnee.getY();
                         }
-                    } else {
+                    } else if (!formeSelectionnee.getBehavior().isClonable() && isInCanvas(e.getX(), e.getY())) {
                         formeSelectionnee = null;
                         startX = e.getX();
                         startY = e.getY();
@@ -298,7 +303,7 @@ public class AWT implements IDrawForme {
                         int newX = e.getX() - offsetX;
                         int newY = e.getY() - offsetY;
 
-                        boolean fromFormesBar = isInFormesBar(formeSelectionnee.getX(), formeSelectionnee.getY());
+                
                         boolean fromCanvas = isInCanvas(formeSelectionnee.getX(), formeSelectionnee.getY());
                         boolean toCanvas = isInCanvas(newX, newY);
                         boolean toFormesBar = isInFormesBar(newX, newY);
@@ -316,13 +321,11 @@ public class AWT implements IDrawForme {
                                 if (slot != null) {
                                     composite.setX(slot.x);
                                     composite.setY(slot.y);
-                                    composite.resizeToFit(25);
+                                    composite.resizeToFit(20);
                                     for (AForme forme : composite.getFormes()) {
-                                        // Calculer la position relative de chaque forme dans le composite
                                         int relativeX = forme.getX() - composite.getX();
                                         int relativeY = forme.getY() - composite.getY();
                             
-                                        // Déplacer la forme interne par rapport à la position du composite dans la FormesBar
                                         forme.setX(slot.x + relativeX);
                                         forme.setY(slot.y + relativeY);
                                     }
@@ -336,11 +339,11 @@ public class AWT implements IDrawForme {
                                 canvas.repaint();
                             } 
                             formeSelectionnee = null;
-                            return; // Quittez la méthode après avoir traité le CompositeForme
+                            return; 
                         }
                         
                         // Shapes in FormesBar to Canvas
-                        if ((fromFormesBar && toCanvas)) {
+                        else if ((fromFormesBar && toCanvas)) {
                             AForme clone = (AForme) formeSelectionnee.clone();
                             clone.setX(newX);
                             clone.setY(newY);
@@ -408,15 +411,34 @@ public class AWT implements IDrawForme {
                     CompositeForme composite = (CompositeForme) formeSelectionnee;
                     int deltaX = e.getX() - offsetX;
                     int deltaY = e.getY() - offsetY;
-                    composite.updateContour();
 
-                    formeSelectionnee.setX(deltaX + formeSelectionnee.getX());
-                    formeSelectionnee.setY(deltaY + formeSelectionnee.getY());
+                    if (fromFormesBar){
+                        if (clone_forme == null) {
+                            try {
+                                clone_forme = (CompositeForme) composite.clone();
+                                gestionnaire.ajouterForme(clone_forme);
+                            } catch (CloneNotSupportedException ex) {
+                                System.err.println("Clone not supported: " + ex.getMessage());
+                            }
+                        }
+                        clone_forme.setX(deltaX + composite.getX());
+                        clone_forme.setY(deltaY + composite.getY());
 
-                    for (AForme forme : composite.getFormes()) {
-                        forme.setX(deltaX + forme.getX());
-                        forme.setY(deltaY + forme.getY());
+                        CompositeForme compositeClone = (CompositeForme) clone_forme;
+                        for (AForme forme : compositeClone.getFormes()) {
+                            forme.setX(deltaX + forme.getX());
+                            forme.setY(deltaY + forme.getY());
+                        }
+                    } else {
+                        composite.setX(deltaX + composite.getX());
+                        composite.setY(deltaY + composite.getY());
+
+                        for (AForme forme : composite.getFormes()) {
+                            forme.setX(deltaX + forme.getX());
+                            forme.setY(deltaY + forme.getY());
+                        }
                     }
+
                     offsetX = e.getX();
                     offsetY = e.getY();
 
@@ -429,9 +451,8 @@ public class AWT implements IDrawForme {
                             Math.abs(endX - startX), Math.abs(endY - startY));
                     canvas.repaint();
                 }
-                else if  (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable() && gestionnaire.getFormes().contains(formeSelectionnee)) {
+                else if  (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                     // Drag and drop logic
-                    boolean fromFormesBar = isInFormesBar(formeSelectionnee.getX(), formeSelectionnee.getY());
 
                     int newX = e.getX() - offsetX;
                     int newY = e.getY() - offsetY;

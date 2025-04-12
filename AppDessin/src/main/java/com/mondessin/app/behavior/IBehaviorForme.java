@@ -19,4 +19,5 @@ public interface IBehaviorForme {
     boolean isClonable();
 
     void setClonable(boolean clonable);
+
 }

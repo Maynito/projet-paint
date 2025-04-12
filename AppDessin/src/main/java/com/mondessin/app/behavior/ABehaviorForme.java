@@ -52,4 +52,5 @@ public class ABehaviorForme implements IBehaviorForme, Cloneable {
         this.clonable = clonable;
     }
 
+
 }

@@ -93,7 +93,7 @@ public class CompositeForme extends AForme{
     
         double scale = 1.0;
         if (Math.max(width, height) > maxSize) {
-            scale = (double) maxSize / Math.max(width, height);
+            scale = (double) maxSize  / Math.max(width, height);
         }
     
         for (AForme f : formes) {
