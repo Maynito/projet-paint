@@ -6,6 +6,7 @@ import java.awt.Frame;
 import java.io.IOException;
 import java.util.List;
 
+import com.mondessin.app.behavior.ContourDecorator;
 import com.mondessin.app.core.*;
 import com.mondessin.app.memento.UndoManager;
 
@@ -58,6 +59,14 @@ public class ClickVisitor implements IVisitor {
     public void visiter(Cercle c) {
         if (isInsideCircle(c.getX(), c.getY(), c.getRayon())) {
             clickedForme = c;
+
+            if (c.getBehavior() instanceof ContourDecorator) {
+                ContourDecorator decorator = (ContourDecorator) c.getBehavior();
+                decorator.setContour(!decorator.hasContour());
+            } else {
+                c.setBehavior(new ContourDecorator(c.getBehavior()));
+                ((ContourDecorator) c.getBehavior()).setContour(true);
+            }
         }
     }
 
@@ -65,6 +74,14 @@ public class ClickVisitor implements IVisitor {
     public void visiter(Carre c) {
         if (isInside(c.getX(), c.getY(), c.getLongueur(), c.getLargeur())) {
             clickedForme = c;
+
+            if (c.getBehavior() instanceof ContourDecorator) {
+                ContourDecorator decorator = (ContourDecorator) c.getBehavior();
+                decorator.setContour(!decorator.hasContour());
+            } else {
+                c.setBehavior(new ContourDecorator(c.getBehavior()));
+                ((ContourDecorator) c.getBehavior()).setContour(true);
+            }
         }
     }
 
@@ -75,6 +92,15 @@ public class ClickVisitor implements IVisitor {
             forme.accept(this);
             if (clickedForme != null) {
                 return;
+            }
+        }
+        for (AForme forme : c.getFormes()) {
+            if (forme.getBehavior() instanceof ContourDecorator) {
+                ContourDecorator decorator = (ContourDecorator) forme.getBehavior();
+                decorator.setContour(!decorator.hasContour());
+            } else {
+                forme.setBehavior(new ContourDecorator(forme.getBehavior()));
+                ((ContourDecorator) forme.getBehavior()).setContour(true);
             }
         }
         if (isInsideComposite(c.getX(), c.getY(), c.getEndX(), c.getEndY())) {

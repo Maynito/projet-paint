@@ -11,6 +11,7 @@ import com.mondessin.app.core.UndoButton;
 import com.mondessin.app.core.AForme;
 import com.mondessin.app.core.GestionnaireFormes;
 import com.mondessin.app.behavior.ABehaviorForme;
+import com.mondessin.app.behavior.ContourDecorator;
 import com.mondessin.app.memento.Memento;
 import com.mondessin.app.memento.MementoComposite;
 import com.mondessin.app.memento.MoveCommand;
@@ -127,7 +128,6 @@ public class AWT implements IDrawForme {
                 ClickVisitor clickVisitor = new ClickVisitor(e.getX(), e.getY(), undoManager, gestionnaire);
                 clickVisitor.gererClick(gestionnaire.getFormes());
                 formeSelectionnee = clickVisitor.getClickedForme();
-
 
                 // clique droit
                 if (e.getButton() == MouseEvent.BUTTON3) {
@@ -350,6 +350,9 @@ public class AWT implements IDrawForme {
 
             @Override
             public void mouseReleased(MouseEvent e) {
+                if (formeSelectionnee != null){
+                    resetContour(formeSelectionnee);
+                }
                 selectionActive = false;
                 // Drag and drop
                 if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
@@ -609,9 +612,15 @@ public class AWT implements IDrawForme {
     
             g.setColor(Color.decode(color));
             g.fillOval(x, y, rayon, rayon);
+
+            if (c.getBehavior() instanceof ContourDecorator) {
+                ContourDecorator contour = (ContourDecorator) c.getBehavior();
+                if (contour.hasContour()) {
+                    g.setColor(Color.decode(contour.getContourColor()));
+                    g.drawOval(x, y, rayon, rayon);
+                }
+            }
     
-            g.setColor(Color.BLACK);
-            g.drawOval(x, y, rayon, rayon);
         }
     }
     
@@ -628,8 +637,16 @@ public class AWT implements IDrawForme {
             g.setColor(Color.decode(color));
             g.fillRect(x, y, longueur, largeur);
     
-            g.setColor(Color.BLACK);
-            g.drawRect(x, y, longueur, largeur);
+            if (c.getBehavior() instanceof ContourDecorator && c.getBehavior().isClonable()) {
+                ContourDecorator contour = (ContourDecorator) c.getBehavior();
+                if (contour.hasContour()) {
+                    g.setColor(Color.decode(contour.getContourColor()));
+                    g.drawRect(x, y, longueur, largeur);
+                }
+            } else {
+                g.setColor(Color.BLACK);
+                g.drawRect(x, y, longueur, largeur);
+            }
         }
     }
 
@@ -820,6 +837,18 @@ public class AWT implements IDrawForme {
         }
     
         return null; 
+    }
+
+    private void resetContour(AForme forme) {
+        if (forme instanceof CompositeForme) {
+            CompositeForme composite = (CompositeForme) forme;
+            for (AForme child : composite.getFormes()) {
+                resetContour(child); 
+            }
+        } else if (forme.getBehavior() instanceof ContourDecorator) {
+            ContourDecorator contour = (ContourDecorator) forme.getBehavior();
+            contour.setContour(false); 
+        }
     }
 
     public void setDefaultUI(){

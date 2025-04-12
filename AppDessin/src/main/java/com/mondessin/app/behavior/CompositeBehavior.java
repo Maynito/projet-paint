@@ -1,6 +1,11 @@
 package com.mondessin.app.behavior;
 
-public abstract class CompositeBehavior implements IBehaviorForme, Cloneable {
+import java.io.Serializable;
+
+public abstract class CompositeBehavior implements IBehaviorForme, Cloneable, Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     protected int beginX, beginY;
     protected String color;
     protected boolean clonable;
