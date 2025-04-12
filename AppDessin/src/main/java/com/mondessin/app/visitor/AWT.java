@@ -166,9 +166,9 @@ public class AWT implements IDrawForme {
                             if (formesAajouter.size() > 0) {
                                 for (AForme forme : formesAajouter) {
                                     groupe.ajouterForme(forme);
-                                    gestionnaire.supprimerForme(forme, canvas);
+                                    gestionnaire.supprimerForme(forme);
                                 }
-                                gestionnaire.ajouterForme(groupe, canvas);
+                                gestionnaire.ajouterForme(groupe);
                             }
                             groupe.updateContour();
                             selectionRect = null;
@@ -188,9 +188,9 @@ public class AWT implements IDrawForme {
                         dissocier.addActionListener(event -> {
                             CompositeForme composite = (CompositeForme) formeSelectionnee;
                             for (AForme forme : composite.getFormes()) {
-                                gestionnaire.ajouterForme(forme, canvas);
+                                gestionnaire.ajouterForme(forme);
                             }
-                            gestionnaire.supprimerForme(composite, canvas);
+                            gestionnaire.supprimerForme(composite);
                             canvas.repaint();
                         });
 
@@ -346,8 +346,8 @@ public class AWT implements IDrawForme {
                             
                             if (fromFormesBar) {
                                 if(isInTrash(e.getX(), e.getY())){
-                                    gestionnaire.supprimerForme(clone_forme, canvas);
-                                    gestionnaire.supprimerForme(composite, canvas);
+                                    gestionnaire.supprimerForme(clone_forme);
+                                    gestionnaire.supprimerForme(composite);
                                     formeSelectionnee = null;
                                     selectionActive = false;
                                     selectionRect = null;
@@ -378,11 +378,11 @@ public class AWT implements IDrawForme {
                                         Command movCommand  = new MoveCommand(forme, slot.x + relativeX, slot.y + relativeY, memento);
                                         undoManager.execute(movCommand);
                                     }
-                                    gestionnaire.ajouterForme(composite, canvas);
+                                    gestionnaire.ajouterForme(composite);
                                     canvas.repaint();
                                 }
                                 if (isInTrash(e.getX(), e.getY())) {
-                                    gestionnaire.supprimerForme(composite, canvas);
+                                    gestionnaire.supprimerForme(composite);
                                     selectionActive = false;
                                     selectionRect = null;
                                     canvas.repaint();
@@ -403,7 +403,7 @@ public class AWT implements IDrawForme {
 
                     else {
 
-                        gestionnaire.supprimerForme(clone_forme, canvas);
+                        gestionnaire.supprimerForme(clone_forme);
                         clone_forme = null;
 
 
@@ -416,7 +416,7 @@ public class AWT implements IDrawForme {
                             undoManager.execute(movCommand);
 
                             clone.restoreOriginalSize();
-                            gestionnaire.ajouterForme(clone, canvas);
+                            gestionnaire.ajouterForme(clone);
                             canvas.repaint();
                             fromFormesBar = false;
 
@@ -497,7 +497,7 @@ public class AWT implements IDrawForme {
                         if (clone_forme == null) {
                             try {
                                 clone_forme = (CompositeForme) composite.clone();
-                                gestionnaire.ajouterForme(clone_forme, canvas);
+                                gestionnaire.ajouterForme(clone_forme);
                             } catch (CloneNotSupportedException ex) {
                                 System.err.println("Clone not supported: " + ex.getMessage());
                             }
@@ -545,20 +545,20 @@ public class AWT implements IDrawForme {
                         if (clone_forme == null) {
                             try {
                                 clone_forme = (AForme) formeSelectionnee.clone();
-                                gestionnaire.ajouterForme(clone_forme, canvas);
+                                gestionnaire.ajouterForme(clone_forme);
                             } catch (CloneNotSupportedException ex) {
                                 System.err.println("Clone not supported: " + ex.getMessage());
                             }
                         }
-                        clone_forme.setX(newX);
-                        clone_forme.setY(newY);
+                        gestionnaire.deplacerForme(clone_forme, newX, newY);
                     } else {
-                        formeSelectionnee.setX(newX);
-                        formeSelectionnee.setY(newY);
+                        gestionnaire.deplacerForme(formeSelectionnee, newX, newY);
+
                     }
 
-                    canvas.repaint();
+              
                 }
+                canvas.repaint();
             }
 
             @Override
@@ -796,22 +796,22 @@ public class AWT implements IDrawForme {
     }
 
     public void setDefaultUI(){
-        gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_FENETRE, UIDimension.LARGEUR_MENU, new ABehaviorForme(0, 0, "#BBBBBB", false) {}), canvas); 
+        gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_FENETRE, UIDimension.LARGEUR_MENU, new ABehaviorForme(0, 0, "#BBBBBB", false) {})); 
         gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_MENU, UIDimension.HAUTEUR_FENETRE - UIDimension.LARGEUR_MENU, 
-            new ABehaviorForme(0, UIDimension.LARGEUR_MENU, "#BBBBBB", false) {}), canvas); 
+            new ABehaviorForme(0, UIDimension.LARGEUR_MENU, "#BBBBBB", false) {})); 
         gestionnaire.ajouterForme(new Carre(UIDimension.LARGEUR_FENETRE - UIDimension.LARGEUR_MENU, UIDimension.HAUTEUR_FENETRE - UIDimension.LARGEUR_MENU, 
-            new ABehaviorForme(UIDimension.LARGEUR_MENU, UIDimension.LARGEUR_MENU, "#FFFFFF" , false) {}), canvas); 
+            new ABehaviorForme(UIDimension.LARGEUR_MENU, UIDimension.LARGEUR_MENU, "#FFFFFF" , false) {})); 
 
         // basic shapes
-        gestionnaire.ajouterForme(new Carre(UIDimension.TAILLE_BOUTON, UIDimension.TAILLE_BOUTON, new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.LARGEUR_MENU + 10, "#0000FF", true) {}), canvas);
-        gestionnaire.ajouterForme(new Cercle(UIDimension.TAILLE_BOUTON, new ABehaviorForme(UIDimension.LARGEUR_MENU / 5 , UIDimension.LARGEUR_MENU * 2 + 10 , "#0000FF",true) {}), canvas);
+        gestionnaire.ajouterForme(new Carre(UIDimension.TAILLE_BOUTON, UIDimension.TAILLE_BOUTON, new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.LARGEUR_MENU + 10, "#0000FF", true) {}));
+        gestionnaire.ajouterForme(new Cercle(UIDimension.TAILLE_BOUTON, new ABehaviorForme(UIDimension.LARGEUR_MENU / 5 , UIDimension.LARGEUR_MENU * 2 + 10 , "#0000FF",true) {}));
 
         // buttons
-        gestionnaire.ajouterForme(new SaveButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}), canvas);
-        gestionnaire.ajouterForme(new LoadButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}), canvas);
-        gestionnaire.ajouterForme(new UndoButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU * 2 + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}), canvas);
-        gestionnaire.ajouterForme(new RedoButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU * 3 + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}), canvas);
-        gestionnaire.ajouterForme(new TrashButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.HAUTEUR_FENETRE - (2*UIDimension.LARGEUR_MENU), "#000000", false) {}), canvas);
+        gestionnaire.ajouterForme(new SaveButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new LoadButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new UndoButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU * 2 + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new RedoButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU * 3 + 10, UIDimension.LARGEUR_MENU / 5, "#000000", false) {}));
+        gestionnaire.ajouterForme(new TrashButton(UIDimension.TAILLE_BOUTON,UIDimension.TAILLE_BOUTON,new ABehaviorForme(UIDimension.LARGEUR_MENU / 5, UIDimension.HAUTEUR_FENETRE - (2*UIDimension.LARGEUR_MENU), "#000000", false) {}));
 
     }
 }

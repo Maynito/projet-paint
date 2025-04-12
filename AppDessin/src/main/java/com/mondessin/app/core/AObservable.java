@@ -13,9 +13,9 @@ public abstract class AObservable extends AClonable {
         observers.add(obs);
     }
     
-    public void notifyObservers(AForme forme, Canvas canvas) {
+    public void notifyObservers(AForme forme) {
         for (IObserver obs : observers) {
-            obs.update(forme, canvas);
+            obs.update(forme);
         }
     }
 

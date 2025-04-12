@@ -23,7 +23,7 @@ public class DeleteCommand implements Command {
 
     @Override
     public void execute() {
-        gestionnaireFormes.supprimerForme(forme, canvas);
+        gestionnaireFormes.supprimerForme(forme);
     }
 
     @Override
@@ -37,7 +37,7 @@ public class DeleteCommand implements Command {
             ((Cercle) forme).setRayon(memento.getRayon());
         }
         forme.getBehavior().setColor(memento.getColor());
-        gestionnaireFormes.ajouterForme(forme, canvas);
+        gestionnaireFormes.ajouterForme(forme);
     }
 
     @Override

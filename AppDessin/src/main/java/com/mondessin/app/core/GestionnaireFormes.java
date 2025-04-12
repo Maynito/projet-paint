@@ -14,20 +14,20 @@ public class GestionnaireFormes extends AObservable {
     private List<AForme> formes = new ArrayList<>();
     private Set<AForme> formeAjoutees = new HashSet<>();
 
-    public void ajouterForme(AForme forme, Canvas canvas) {
+    public void ajouterForme(AForme forme) {
         if (!formeAjoutees.contains(forme)) {
             formes.add(forme);
             formeAjoutees.add(forme);
-            notifyObservers(forme, canvas);
+            notifyObservers(forme);
         } else {
             System.out.println("La forme est déjà ajoutée.");
         }
     }
 
-    public void supprimerForme(AForme forme, Canvas canvas) {
+    public void supprimerForme(AForme forme) {
         if (formes.remove(forme)) {
             formeAjoutees.remove(forme);
-            notifyObservers(forme, canvas);
+            notifyObservers(forme);
         }
     }
 
@@ -35,11 +35,11 @@ public class GestionnaireFormes extends AObservable {
         return formes;
     }
 
-    public void deplacerForme(AForme forme, int x, int y, Canvas canvas) {
+    public void deplacerForme(AForme forme, int x, int y) {
         if (formes.contains(forme)) {
             forme.setX(x);
             forme.setY(y);
-            notifyObservers(forme, canvas);
+            notifyObservers(forme);
         }
     }
 
