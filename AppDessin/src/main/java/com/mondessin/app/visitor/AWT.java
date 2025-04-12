@@ -313,11 +313,18 @@ public class AWT implements IDrawForme {
                             CompositeForme composite = (CompositeForme) formeSelectionnee;
                             
                             if (fromFormesBar && draggingComposite) {
-                                if (toCanvas) {
+                                if(isInTrash(e.getX(), e.getY())){
+                                    System.out.println("Forme supprimée !");
+                                    gestionnaire.supprimerForme(clone_forme);
+                                    gestionnaire.supprimerForme(composite);
+                                    formeSelectionnee = null;
+                                    selectionActive = false;
+                                    selectionRect = null;
+                                }
+                                else if (toCanvas) {
                                     formeSelectionnee.restoreOriginalSize();
                                     clone_forme = null;
                                 }
-
                                 fromFormesBar = false;
                                 draggingComposite = false;
                                 
@@ -339,11 +346,15 @@ public class AWT implements IDrawForme {
                                     gestionnaire.ajouterForme(composite);
                                     canvas.repaint();
                                 }
-                            } else if (isInTrash(e.getX(), e.getY())) {
-                                gestionnaire.supprimerForme(composite);
-                                selectionActive = false;
-                                selectionRect = null;
-                                canvas.repaint();
+                                if (isInTrash(e.getX(), e.getY())) {
+                                    System.out.println("Forme supprimée v2 !");
+                                    gestionnaire.supprimerForme(composite);
+                                    selectionActive = false;
+                                    selectionRect = null;
+                                    canvas.repaint();
+                                } else {
+                                    System.out.println("Plus de place dans la FormesBar !");
+                                }
                             } 
                             formeSelectionnee = null;
                     
@@ -678,7 +689,7 @@ public class AWT implements IDrawForme {
     }
 
     boolean isInFormesBar(int x, int y) {
-        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= UIDimension.LARGEUR_MENU && y <= UIDimension.HAUTEUR_FENETRE - (2*UIDimension.LARGEUR_MENU));
+        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= UIDimension.LARGEUR_MENU && y <= UIDimension.HAUTEUR_FENETRE);
     }
 
     boolean isInCanvas(int x, int y) {
@@ -686,7 +697,7 @@ public class AWT implements IDrawForme {
     }
 
     boolean isInTrash(int x, int y) {
-        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= UIDimension.HAUTEUR_FENETRE - (2* UIDimension.LARGEUR_MENU) && y <= UIDimension.HAUTEUR_FENETRE - UIDimension.LARGEUR_MENU);
+        return (x >= 0 && x <= UIDimension.LARGEUR_MENU && y >= UIDimension.HAUTEUR_FENETRE - (2* UIDimension.LARGEUR_MENU) - 10 && y <= UIDimension.HAUTEUR_FENETRE);
     }
 
     boolean isCompositeForme(int x, int y) {
