@@ -1,6 +1,7 @@
 package com.mondessin.app.memento;
 
 import com.mondessin.app.core.AForme;
+import com.mondessin.app.core.CompositeForme;
 
 public class MoveCommand implements Command{
 
@@ -17,20 +18,38 @@ public class MoveCommand implements Command{
 
     @Override
     public void execute() {
-        System.err.println("MoveCommand.execute() called");
         forme.setX(newX);
         forme.setY(newY);
+        if (forme instanceof CompositeForme) {
+            System.out.println("CompositeForme detected, updating child positions.");
+            for (AForme child : ((CompositeForme) forme).getFormes()) {
+                int childX = child.getX() - forme.getX();
+                int childY = child.getY() - forme.getY();
+                child.setX(childX + newX);
+                child.setY(childY + newY);
+            }
+            ((CompositeForme)forme).updateContour();
+        }
     }
 
     @Override
     public void undo() {
         memento.restore(forme);
+        if (forme instanceof CompositeForme) {
+            for (AForme child : ((CompositeForme) forme).getFormes()) {
+                int childX = child.getX() - forme.getX();
+                int childY = child.getY() - forme.getY();
+                child.setX(childX + memento.getX());
+                child.setY(childY + memento.getY());
+            }
+            ((CompositeForme)forme).updateContour();
+            
+        }
     }
 
     @Override
     public void redo() {
-        forme.setX(newX);
-        forme.setY(newY);
+        execute();
     }
 
     @Override

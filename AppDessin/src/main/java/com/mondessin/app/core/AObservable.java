@@ -3,6 +3,7 @@ package com.mondessin.app.core;
 import java.util.ArrayList;
 import java.util.List;
 import com.mondessin.app.observer.IObserver;
+import java.awt.Canvas;
 
 public abstract class AObservable extends AClonable {
 
@@ -12,9 +13,9 @@ public abstract class AObservable extends AClonable {
         observers.add(obs);
     }
     
-    public void notifyObservers(AForme forme) {
+    public void notifyObservers(AForme forme, Canvas canvas) {
         for (IObserver obs : observers) {
-            obs.update(forme);
+            obs.update(forme, canvas);
         }
     }
 

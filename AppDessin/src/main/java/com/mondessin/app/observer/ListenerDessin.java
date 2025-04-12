@@ -1,6 +1,9 @@
 package com.mondessin.app.observer;
 
 import com.mondessin.app.visitor.IDrawForme;
+
+import java.awt.Canvas;
+
 import com.mondessin.app.core.AForme;
 
 public class ListenerDessin implements IObserver {
@@ -12,7 +15,8 @@ public class ListenerDessin implements IObserver {
     }
 
     @Override
-    public void update(AForme forme) {
+    public void update(AForme forme, Canvas canvas) {
         forme.accept(visiteur);
+        canvas.repaint();   
     }
 }
