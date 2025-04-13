@@ -44,4 +44,33 @@ public class GestionnaireFormes extends AObservable {
         }
     }
 
+    public int getX(){
+        return 0;
+    }
+
+    public int getY(){
+        return 0;
+    }
+
+    public int getLongueur() {
+        return 0;
+    }
+
+    public int getLargeur() {
+        return 0;
+    }
+
+    public int getRayon() {
+        return 0;
+    }
+
+    public boolean estDansZone(int x, int y) {
+        for (AForme forme : formes) {
+            if (forme.estDansZone(x, y)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 }
