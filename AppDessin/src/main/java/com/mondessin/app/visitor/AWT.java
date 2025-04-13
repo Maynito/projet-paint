@@ -456,7 +456,7 @@ public class AWT implements IDrawForme {
                             fromFormesBar = false;
 
                         // Shapes in Canvas to Canvas
-                        } else if (fromCanvas && toCanvas) {      
+                        } else if (fromCanvas && toCanvas) {    
                             Command movCommand  = new MoveCommand(formeSelectionnee, newX, newY, memento, null);
                             undoManager.execute(movCommand);    
                                       
@@ -571,6 +571,7 @@ public class AWT implements IDrawForme {
                 }
                 else if  (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
                     // Drag and drop
+
 
                     int newX = e.getX() - offsetX;
                     int newY = e.getY() - offsetY;

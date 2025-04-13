@@ -1,131 +1,127 @@
-<diagram program="umletino" version="15.1"><zoom_level>8</zoom_level><help_text>&lt;&lt;abstract&gt;&gt;
-A</help_text><element><id>UMLClass</id><coordinates><x>400</x><y>904</y><w>136</w><h>56</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
+<diagram program="umletino" version="15.1"><zoom_level>6</zoom_level><help_text>&lt;&lt;abstract&gt;&gt;
+A</help_text><element><id>UMLClass</id><coordinates><x>552</x><y>693</y><w>102</w><h>42</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
 AForme
 --
 + behavior : ABehaviorForme
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>360</x><y>1112</y><w>96</w><h>80</h></coordinates><panel_attributes>Cercle
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>522</x><y>759</y><w>72</w><h>42</h></coordinates><panel_attributes>Cercle
 --
 # rayon : int 
 --
-+ Cercle(x,y,rayon)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>392</x><y>1216</y><w>144</w><h>88</h></coordinates><panel_attributes>Carré 
++ Cercle(x,y,rayon)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>546</x><y>813</y><w>108</w><h>54</h></coordinates><panel_attributes>Carré 
 --
 # largeur : int
 # longueur : int
 --
-+ Carre(x,y,hauteur,largeur)</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>432</x><y>952</y><w>24</w><h>176</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;200</additional_attributes></element><element><id>UMLClass</id><coordinates><x>472</x><y>600</y><w>112</w><h>104</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
++ Carre(x,y,hauteur,largeur)</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>576</x><y>729</y><w>18</w><h>42</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>UMLClass</id><coordinates><x>588</x><y>471</y><w>114</w><h>42</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
 IForme
 --
-+ move(x,y)
-+ draw()
-+ accept(IVisitor v)
-+ getState()
-+ setState(Objet o)
-+ update</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>640</x><y>616</y><w>232</w><h>80</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
++ void accept(IVisitor visitor); </panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>768</x><y>477</y><w>174</w><h>60</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
 IVisitor
 --
 + visiter(Cercle c)
 + visiter(Carre c)
-+ visiter CompositeGroupe(CompositeGroupe g)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>656</x><y>752</y><w>232</w><h>112</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
++ visiter(CompositeGroupe g)
++ visiter(Button b)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1002</x><y>465</y><w>174</w><h>84</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 IDrawForme
 --
-# formeTrouve : IComponent
---
-+ visiter(Cercle c)
-+ visiter(Carre c)
-+ visiter CompositeGroupe(CompositeGroupe g)
-+ setState(x)
-+ CreateMemento()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>552</x><y>904</y><w>136</w><h>72</h></coordinates><panel_attributes>CompositeGroupe
++ draw(Cercle c)
++ draw(Carre c)
++ draw(CompositeGroupe g)
++ draw(Button b)</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>666</x><y>693</y><w>102</w><h>54</h></coordinates><panel_attributes>CompositeGroupe
 --
 # formes : List&lt;Forme&gt;
 --
 + ajouter(IComponenti)
 + supprimer(IComponent)
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>184</x><y>984</y><w>144</w><h>56</h></coordinates><panel_attributes>ContourDecorator
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>390</x><y>753</y><w>108</w><h>30</h></coordinates><panel_attributes>ContourDecorator
 --
-# decorated : IBehaviorForme</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>280</x><y>728</y><w>104</w><h>56</h></coordinates><panel_attributes>ListenerDessin
+# decorated : IBehaviorForme</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>456</x><y>525</y><w>90</w><h>42</h></coordinates><panel_attributes>ListenerDessin
 --
-# canvas : Canvas
+# IDrawForme visiteur
 --
-+ update()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>288</x><y>632</y><w>88</w><h>56</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
++ update()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>456</x><y>579</y><w>66</w><h>42</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
 IObserver
 --
-+ update()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>448</x><y>744</y><w>160</w><h>32</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
++ update()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>588</x><y>573</y><w>120</w><h>24</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
 AClonable
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>448</x><y>816</y><w>160</w><h>40</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>588</x><y>627</y><w>120</w><h>30</h></coordinates><panel_attributes>&lt;&lt;abstract&gt;&gt;
 AObservable
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>520</x><y>696</y><w>24</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>UMLClass</id><coordinates><x>136</x><y>912</y><w>168</w><h>40</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>642</x><y>507</y><w>18</w><h>78</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;110</additional_attributes></element><element><id>UMLClass</id><coordinates><x>354</x><y>699</y><w>126</w><h>30</h></coordinates><panel_attributes>&lt;&lt;interface&gt;&gt;
 IBehaviorForme
 
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>0</x><y>984</y><w>168</w><h>72</h></coordinates><panel_attributes>ABehaviorForme
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>252</x><y>753</y><w>126</w><h>54</h></coordinates><panel_attributes>ABehaviorForme
 --
 # x :int 
 # y : int
-# couleur : Color</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>296</x><y>920</y><w>120</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>130;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>152</x><y>944</y><w>24</w><h>56</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>240</x><y>944</y><w>24</w><h>56</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>320</x><y>680</y><w>24</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>576</x><y>664</y><w>80</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;80;10</additional_attributes></element><element><id>Relation</id><coordinates><x>752</x><y>688</y><w>24</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;80</additional_attributes></element><element><id>UMLClass</id><coordinates><x>712</x><y>912</y><w>168</w><h>40</h></coordinates><panel_attributes>AWT
+# couleur : Color</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>474</x><y>705</y><w>90</w><h>18</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>130;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>366</x><y>723</y><w>18</w><h>42</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>432</x><y>723</y><w>18</w><h>42</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;50</additional_attributes></element><element><id>Relation</id><coordinates><x>486</x><y>561</y><w>18</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;30;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>696</x><y>495</y><w>84</w><h>36</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;120;40</additional_attributes></element><element><id>Relation</id><coordinates><x>936</x><y>507</y><w>78</w><h>18</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;110;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>984</x><y>585</y><w>126</w><h>30</h></coordinates><panel_attributes>AWT
 --
-+ fonction_dessin</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>656</x><y>352</y><w>168</w><h>64</h></coordinates><panel_attributes>Memento
++ fonction_dessin</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>936</x><y>231</y><w>126</w><h>60</h></coordinates><panel_attributes>Memento
 --
-# state 
+# int x, y, longueur, largeur, rayon
+# String color
 --
 + Memento(state)
-+ restore()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>488</x><y>144</y><w>168</w><h>80</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
++ restore()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>195</y><w>126</w><h>60</h></coordinates><panel_attributes>&lt;&lt;Interface&gt;&gt;
 Command
 --
 # backup : Memento
 --
 + MakeBackup()
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>240</x><y>328</y><w>168</w><h>88</h></coordinates><panel_attributes>UndoManager
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>624</x><y>297</y><w>126</w><h>66</h></coordinates><panel_attributes>UndoManager
 --
 # undoStack :
 # redoStack : 
 --
-+ save(Memento
++ save(Memento)
 + undo()
-+ redo()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>672</x><y>520</y><w>168</w><h>56</h></coordinates><panel_attributes>ClickVisitor
++ redo()</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>792</x><y>405</y><w>126</w><h>42</h></coordinates><panel_attributes>ClickVisitor
 --
 +mouseX
 +mouseY
-+gererClick</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>744</x><y>568</y><w>24</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;60;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>576</x><y>696</y><w>72</w><h>224</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>70;260;70;60;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>784</x><y>856</y><w>24</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>480</x><y>848</y><w>24</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>520</x><y>768</y><w>24</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>368</x><y>648</y><w>120</w><h>32</h></coordinates><panel_attributes>lt=&lt;.
-</panel_attributes><additional_attributes>10;20;130;20</additional_attributes></element><element><id>Relation</id><coordinates><x>464</x><y>952</y><w>24</w><h>280</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;330</additional_attributes></element><element><id>Relation</id><coordinates><x>504</x><y>952</y><w>152</w><h>200</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;150;170;150;170;230</additional_attributes></element><element><id>UMLClass</id><coordinates><x>576</x><y>1136</y><w>168</w><h>72</h></coordinates><panel_attributes>Abouton
++gererClick</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>846</x><y>441</y><w>18</w><h>48</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;60;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>696</x><y>507</y><w>42</w><h>198</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>50;310;50;110;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1038</x><y>543</y><w>18</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>612</x><y>651</y><w>18</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>642</x><y>591</y><w>18</w><h>48</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>516</x><y>597</y><w>84</w><h>42</h></coordinates><panel_attributes>lt=&lt;.
+</panel_attributes><additional_attributes>10;10;120;50</additional_attributes></element><element><id>Relation</id><coordinates><x>600</x><y>729</y><w>18</w><h>96</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;140</additional_attributes></element><element><id>Relation</id><coordinates><x>630</x><y>729</y><w>114</w><h>84</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;50;80;170;80;170;120</additional_attributes></element><element><id>UMLClass</id><coordinates><x>684</x><y>801</y><w>126</w><h>54</h></coordinates><panel_attributes>Abouton
 --
 # imageIcon : ImageIcon
 # imagePath : String
 # largeur : int
-# longueur : int</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>576</x><y>848</y><w>24</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>UMLClass</id><coordinates><x>456</x><y>360</y><w>168</w><h>40</h></coordinates><panel_attributes>MementoComposite
+# longueur : int</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>684</x><y>651</y><w>18</w><h>54</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>UMLClass</id><coordinates><x>786</x><y>303</y><w>126</w><h>42</h></coordinates><panel_attributes>MementoComposite
 --
-+restore</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>464</x><y>32</y><w>168</w><h>72</h></coordinates><panel_attributes>ChangeColorCommand
+Map&lt;AForme, Memento&gt; childs
+--
++restore</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>762</x><y>99</y><w>126</w><h>54</h></coordinates><panel_attributes>ChangeColorCommand
 --
 # backup : Memento
 --
 +undo
 +redo
-+execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>656</x><y>32</y><w>168</w><h>72</h></coordinates><panel_attributes>ChangeSize
++execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>918</x><y>111</y><w>126</w><h>54</h></coordinates><panel_attributes>ChangeSize
 --
 # backup : Memento
 --
 +undo
 +redo
 +execute
-</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>240</x><y>32</y><w>168</w><h>80</h></coordinates><panel_attributes>DeleteCommand
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>618</x><y>99</y><w>126</w><h>60</h></coordinates><panel_attributes>DeleteCommand
 --
 # backup : Memento
 --
 +undo
 +redo
-+execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>240</x><y>128</y><w>168</w><h>72</h></coordinates><panel_attributes>MoveCommand
++execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>558</x><y>165</y><w>126</w><h>54</h></coordinates><panel_attributes>MoveCommand
 --
 # backup : Memento
 --
 +undo
 +redo
-+execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>240</x><y>216</y><w>168</w><h>72</h></coordinates><panel_attributes>ResizeCommand
++execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>564</x><y>231</y><w>126</w><h>54</h></coordinates><panel_attributes>ResizeCommand
 --
 # backup : Memento
 --
 +undo
 +redo
-+execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>400</x><y>80</y><w>104</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>110;80;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>560</x><y>96</y><w>24</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;60;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>648</x><y>96</y><w>88</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;60;90;10</additional_attributes></element><element><id>Relation</id><coordinates><x>400</x><y>160</y><w>104</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>110;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>400</x><y>200</y><w>104</w><h>64</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>110;10;10;60</additional_attributes></element><element><id>Relation</id><coordinates><x>400</x><y>216</y><w>120</w><h>128</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;140;130;10</additional_attributes></element><element><id>Relation</id><coordinates><x>544</x><y>216</y><w>24</w><h>160</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;180</additional_attributes></element><element><id>Relation</id><coordinates><x>632</x><y>216</y><w>112</w><h>152</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;120;170</additional_attributes></element><element><id>UMLClass</id><coordinates><x>416</x><y>520</y><w>136</w><h>56</h></coordinates><panel_attributes>GestionnaireFormes
++execute</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>738</x><y>135</y><w>48</w><h>72</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>60;100;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>828</x><y>147</y><w>24</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;80;20;10</additional_attributes></element><element><id>Relation</id><coordinates><x>894</x><y>159</y><w>84</w><h>48</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;60;120;10</additional_attributes></element><element><id>Relation</id><coordinates><x>678</x><y>189</y><w>108</w><h>36</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>160;40;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>684</x><y>237</y><w>102</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>150;10;10;30</additional_attributes></element><element><id>Relation</id><coordinates><x>744</x><y>249</y><w>54</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;80;70;10</additional_attributes></element><element><id>Relation</id><coordinates><x>852</x><y>249</y><w>18</w><h>66</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>894</x><y>243</y><w>54</w><h>18</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;70;10</additional_attributes></element><element><id>UMLClass</id><coordinates><x>564</x><y>405</y><w>102</w><h>42</h></coordinates><panel_attributes>GestionnaireFormes
 --
 +ajouterForme
 +supprimerForme
-+deplacerforme</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>544</x><y>544</y><w>144</w><h>24</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>192</x><y>544</y><w>272</w><h>312</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>320;370;10;370;10;10;280;10</additional_attributes></element></diagram>
++deplacerforme</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>660</x><y>423</y><w>144</w><h>18</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;220;10</additional_attributes></element><element><id>Relation</id><coordinates><x>396</x><y>423</y><w>204</w><h>234</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>320;370;10;370;10;10;280;10</additional_attributes></element><element><id>Relation</id><coordinates><x>744</x><y>357</y><w>90</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;130;80</additional_attributes></element></diagram>

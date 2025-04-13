@@ -32,11 +32,9 @@ public class GestionnaireFormes extends AObservable {
     }
 
     public void deplacerForme(AForme forme, int x, int y) {
-        if (formes.contains(forme)) {
-            forme.setX(x);
-            forme.setY(y);
-            notifyObservers(forme);
-        }
+        forme.setX(x);
+        forme.setY(y);
+        notifyObservers(forme);
     }
 
 

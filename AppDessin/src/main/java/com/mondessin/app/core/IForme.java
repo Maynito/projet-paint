@@ -7,7 +7,4 @@ public interface IForme {
 
     void accept(IVisitor visitor); 
 
-
-
-
 }
