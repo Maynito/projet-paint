@@ -22,6 +22,7 @@ import com.mondessin.app.memento.DeleteCommand;
 import com.mondessin.app.memento.ChangeColorCommand;
 import com.mondessin.app.memento.ChangeSize;
 
+import java.io.Serializable;
 
 import java.awt.*;
 
@@ -32,9 +33,9 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import java.util.ArrayList;
 
+public class AWT implements IDrawForme, Serializable {
 
-
-public class AWT implements IDrawForme {
+    private static final long serialVersionUID = 1L;
 
     private transient Graphics g;
     private GestionnaireFormes gestionnaire;
@@ -178,7 +179,7 @@ public class AWT implements IDrawForme {
                             canvas.repaint();
                         });
 
-                    } else if (formeSelectionnee instanceof CompositeForme) {
+                    } else if (formeSelectionnee instanceof CompositeForme && isInCanvas(formeSelectionnee.getX(), formeSelectionnee.getY())) {
                         PopupMenu popupMenu = new PopupMenu("Composite Forme");
 
                         MenuItem dissocier = new MenuItem("Degrouper");
@@ -224,6 +225,9 @@ public class AWT implements IDrawForme {
                     }
 
                     else if (formeSelectionnee != null && formeSelectionnee.getBehavior().isClonable()) {
+                        if (isInFormesBar(e.getX(), e.getY())) {
+                            return;
+                        }
                         PopupMenu popupMenu = new PopupMenu();
                         MenuItem changeColor = new MenuItem("Changer Couleur");
                         MenuItem changeSize = new MenuItem("Changer Taille");
@@ -259,6 +263,7 @@ public class AWT implements IDrawForme {
                         });
 
                         changeSize.addActionListener(event -> {
+
                             Frame sizeFrame = new Frame("Editer la taille de la forme");
                             sizeFrame.setLayout(new FlowLayout());
                             sizeFrame.setSize(250, 150);

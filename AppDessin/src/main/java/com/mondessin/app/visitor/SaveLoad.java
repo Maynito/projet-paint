@@ -16,6 +16,7 @@ public class SaveLoad {
             oos.writeObject(gestionnaire.getFormes());
         } catch (IOException e) {
             System.err.println("Erreur lors de la sauvegarde : " + e.getMessage());
+            e.printStackTrace();
 
         }
     }
