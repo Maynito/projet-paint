@@ -20,7 +20,7 @@ public abstract class Abouton extends AForme {
         this.longueur = longueur;
         this.largeur = largeur;
 
-        File file = new File("src/main/resources/images/" + imagePath);
+        File file = new File(getClass().getResource("/images/" + imagePath).getFile());
 
         if (file.exists()) {
             try {

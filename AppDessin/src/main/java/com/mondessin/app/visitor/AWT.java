@@ -732,6 +732,8 @@ public class AWT implements IDrawForme {
             Image image = r.getImageIcon().getImage();
             int width = r.getLargeur();
             int height = r.getLongueur();
+
+            
             Image new_image = image.getScaledInstance(width, height, Image.SCALE_DEFAULT);
 
             g.drawImage(new_image, x, y, null);
