@@ -5,6 +5,8 @@ import com.mondessin.app.behavior.IBehaviorForme;
 import javax.swing.ImageIcon;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+
 import javax.imageio.ImageIO;
 
 public abstract class Abouton extends AForme {
@@ -20,17 +22,15 @@ public abstract class Abouton extends AForme {
         this.longueur = longueur;
         this.largeur = largeur;
 
-        File file = new File(getClass().getResource("/images/" + imagePath).getFile());
-
-        if (file.exists()) {
-            try {
-                this.imageIcon = new ImageIcon(ImageIO.read(file));
-            } catch (IOException e) {
-                e.printStackTrace();
+        try (InputStream is = getClass().getResourceAsStream("/images/" + imagePath)) {
+            if (is != null) {
+                this.imageIcon = new ImageIcon(ImageIO.read(is));
+            } else {
+                System.err.println("Image not found ABouton: " + imagePath);
+                imageIcon = null;
             }
-        } else {
-            System.err.println("Image not found ABouton: " + imagePath);
-            imageIcon = null;
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     
     }
