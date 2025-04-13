@@ -150,23 +150,30 @@ public class AWT implements IDrawForme {
         
                             for (AForme forme : gestionnaire.getFormes()) {
                                 if (forme.getX() > selectionRect.x && forme.getX() < selectionRect.x + selectionRect.width &&
-                                    forme.getY() > selectionRect.y && forme.getY() < selectionRect.y + selectionRect.height) {
-                                    if (forme instanceof CompositeForme) {
-                                        break;
-                                    }
+                                forme.getY() > selectionRect.y && forme.getY() < selectionRect.y + selectionRect.height) {
+
                                     System.out.println("Forme sélectionnée : " + forme.getClass().getSimpleName());
-                                    formesAajouter.add(forme);
+
+                                    if (forme instanceof CompositeForme) {
+                                        CompositeForme composite = (CompositeForme) forme;
+                                        for (AForme child : composite.getFormes()) {
+                                            if (!formesAajouter.contains(child)) {
+                                                formesAajouter.add(child);
+                                            }
+                                        }                                
+                                    } else {
+                                        formesAajouter.add(forme);
+                                    }
                                 } 
                             }
-        
-                            if (formesAajouter.size() > 0) {
-                                for (AForme forme : formesAajouter) {
-                                    groupe.ajouterForme(forme);
-                                    gestionnaire.supprimerForme(forme);
-                                }
-                                gestionnaire.ajouterForme(groupe);
+
+                            for (AForme forme : formesAajouter) {
+                                groupe.ajouterForme(forme);
                             }
+
                             groupe.updateContour();
+                            gestionnaire.ajouterForme(groupe);
+
                             selectionRect = null;
                             canvas.repaint();
                         });
