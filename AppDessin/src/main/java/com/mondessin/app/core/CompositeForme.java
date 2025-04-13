@@ -87,18 +87,20 @@ public class CompositeForme extends AForme  {
 
     @Override
     public void resizeToFit(int maxSize) {
+        this.originalX = x;
+        this.originalY = y;
         this.originalEndX = endX;
         this.originalEndY = endY;
     
-        int oldWidth = endX;
-        int oldHeight = endY;
+        int oldWidth = endX - x;
+        int oldHeight = endY - y;
     
         double scaleX = (double) maxSize / oldWidth;
         double scaleY = (double) maxSize / oldHeight;
     
         for (AForme f : formes) {
-            int relativeX = f.getX();
-            int relativeY = f.getY();
+            int relativeX = f.getX() - x;
+            int relativeY = f.getY() - y;
     
             int newX = x + (int) (relativeX * scaleX);
             int newY = y + (int) (relativeY * scaleY);
@@ -126,6 +128,8 @@ public class CompositeForme extends AForme  {
             f.setY(f.getY() + f.getCompositeY());
         }
 
+        x = originalX;
+        y = originalY;
         endX = originalEndX;
         endY = originalEndY;
 
